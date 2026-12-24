@@ -1,0 +1,4 @@
+{
+  "valid": true,
+  "finding": "No blocking defects. The heatmap, decade headers, size rows, and details panel are visible and legible; the clustering/order appears rendered, and hover details are available for exact means and counts. Minor truncation in the side panel text is acceptable because full values are available on hover."
+}

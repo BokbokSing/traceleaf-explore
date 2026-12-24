@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The aggregation matches the request: authors were counted distinctly per work, joined to publication year, and years with at least 5 works were retained with sample size available for hover.",
+  "repair": ""
+}

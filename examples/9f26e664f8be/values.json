@@ -1,0 +1,125 @@
+{
+  "summary": "From 2020–2023, review median cited_by_count is 130 (n=7) versus article median 41 (n=173). Reviews have a higher median by 89; this is limited to the filtered sample, and 0 rows with non-numeric cited_by_count were excluded.",
+  "data": {
+    "chart": {
+      "title": "2020–2023 Review vs Article Medians",
+      "mark": {
+        "type": "bar",
+        "orient": "horizontal"
+      },
+      "encoding": {
+        "y": {
+          "field": "type",
+          "type": "nominal",
+          "sort": [
+            "review",
+            "article"
+          ],
+          "title": "Work type"
+        },
+        "x": {
+          "field": "median_cited_by_count",
+          "type": "quantitative",
+          "title": "Median cited_by_count"
+        },
+        "tooltip": [
+          {
+            "field": "type",
+            "type": "nominal",
+            "title": "Type"
+          },
+          {
+            "field": "median_cited_by_count",
+            "type": "quantitative",
+            "title": "Median cited_by_count"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Sample size n"
+          },
+          {
+            "field": "year_min",
+            "type": "quantitative",
+            "title": "Min year"
+          },
+          {
+            "field": "year_max",
+            "type": "quantitative",
+            "title": "Max year"
+          }
+        ],
+        "text": {
+          "field": "median_label",
+          "type": "nominal"
+        }
+      },
+      "data": [
+        {
+          "id": "review",
+          "type": "review",
+          "median_cited_by_count": 130.0,
+          "n": 7,
+          "median_label": "130",
+          "year_min": 2020,
+          "year_max": 2023
+        },
+        {
+          "id": "article",
+          "type": "article",
+          "median_cited_by_count": 41.0,
+          "n": 173,
+          "median_label": "41",
+          "year_min": 2020,
+          "year_max": 2023
+        }
+      ]
+    },
+    "groups": [
+      {
+        "id": "review",
+        "type": "review",
+        "median_cited_by_count": 130.0,
+        "n": 7,
+        "median_label": "130",
+        "year_min": 2020,
+        "year_max": 2023
+      },
+      {
+        "id": "article",
+        "type": "article",
+        "median_cited_by_count": 41.0,
+        "n": 173,
+        "median_label": "41",
+        "year_min": 2020,
+        "year_max": 2023
+      }
+    ]
+  },
+  "checks": {
+    "rows_total": 300,
+    "rows_filtered_scope": 180,
+    "rows_used": 180,
+    "excluded_non_numeric_cited_by_count": 0,
+    "group_counts": {
+      "review": 7,
+      "article": 173
+    },
+    "group_medians": {
+      "review": 130.0,
+      "article": 41.0
+    },
+    "year_range": {
+      "min": 2020,
+      "max": 2023
+    },
+    "present_types": [
+      "article",
+      "review"
+    ],
+    "comparison": {
+      "higher_median_group": "review",
+      "median_difference_review_minus_article": 89.0
+    }
+  }
+}

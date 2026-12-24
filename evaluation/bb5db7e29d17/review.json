@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The aggregation matches the request: team sizes 1-10 are grouped across the five complete decades 1960s-2000s, means are weighted by paper count (sum_d / n), and no decade or team-size cell is missing.",
+  "repair": ""
+}

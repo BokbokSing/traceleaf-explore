@@ -1,0 +1,17 @@
+{
+  "title": "Team-size disruption clustering",
+  "reuse": false,
+  "method": "From sensitivity.csv, filter pub_year to 1960-2009 inclusive and bucket into five complete decades: 1960s, 1970s, 1980s, 1990s, 2000s. For each team_size × decade cell, compute paper_count = sum(n) and disruption_mean = sum(sum_d) / sum(n), which weights papers equally within the cell. Keep only team sizes that have all five decades present; flag any missing decade as incomplete and exclude from similarity clustering unless explicitly shown as a gap. Build a comparison matrix with rows=team_size and columns=decade, storing exact paper_count and disruption_mean in original units. For similarity, compute pairwise distances between team sizes on the 5D disruption_mean vectors using Euclidean distance on the raw decade means; order rows by Ward hierarchical clustering on that distance matrix so similar temporal profiles sit together. Also compute a secondary ranking by average absolute difference across adjacent decades to help explain why groups are close. Integrity checks: verify every decade count is positive, no decade labels fall outside the requested range, and the weighted mean is not computed from averaged row means. Report the exact per-decade means and counts in a side table or tooltip for inspection.",
+  "view": "Use a 900×540 interactive heatmap with clustered rows and decade columns, plus a thin sparkline overlay or adjacent mini-line per row. Encode disruption_mean by color in the heatmap; show team_size on the y-axis and decade on the x-axis. Add hover tooltips for each cell with exact disruption_mean, paper_count n, and the underlying sum_d. Sort rows by Ward cluster order and visually bracket clusters with subtle separators or color bands. Enable interaction: hover to inspect exact values, click a row to pin it and reveal the full five-decade numeric profile, and optionally toggle between raw-means distance clustering and simple chronological sorting. This layout is concise, preserves original units, and makes cross-decade shape similarity and count support visible at the same time. Limitation: the clustering reflects the chosen distance metric on five decade means, so near-ties and small-count cells can shift group boundaries; the view should expose counts so the user can judge stability.",
+  "strategy": "I would use Plot with d3 rather than a custom canvas chart because the task needs compact but inspectable matrix-style comparison, hover tooltips, clustering order, and a readable 900×540 layout. Plot is better for a heatmap plus annotations, while d3 handles the Ward ordering and interactive row selection. This is preferable to a plain line chart because the user asked for exact means and counts and for grouping by similarity across five decades; the matrix preserves both the level and the count support per decade, and the clustering makes similar temporal patterns immediately visible.",
+  "lookup": [
+    "Plot.rect",
+    "Plot.line",
+    "Plot.text",
+    "d3.hierarchy",
+    "d3.cluster",
+    "d3.scaleSequential",
+    "d3.interpolateViridis",
+    "d3.sort"
+  ]
+}

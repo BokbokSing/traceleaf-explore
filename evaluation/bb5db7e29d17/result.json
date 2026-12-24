@@ -1,0 +1,60 @@
+{
+  "id": "bb5db7e29d17",
+  "question": "How does mean disruption vary by team size across the decades from 1960 through 2009? Each source row aggregates n papers and sum_d is their total disruption. Compare 10 team sizes and five decades in a heatmap, aggregate by paper count, and show counts and precise means on hover. Exclude incomplete decades.",
+  "parent": null,
+  "created": "2026-12-22T19:05:49+00:00",
+  "title": "Mean Disruption by Team Size/Decade",
+  "method": "Filter the CSV to complete publication years 1960–2009 inclusive, then bin pub_year into five decades: 1960s, 1970s, 1980s, 1990s, and 2000s. Restrict to team_size values 1 through 10 to match the requested 10 team sizes. For each (decade, team_size) cell, aggregate all source rows by summing n as total_papers and summing sum_d as total_disruption; compute weighted mean disruption as mean_d = total_disruption / total_papers. Validate that every included decade is complete (10 years each) and exclude any partial decade outside 1960–2009. Preserve precise values for hover: show team_size, decade, total_papers (count of papers aggregated), total_disruption, and mean_d to sufficient decimals. If any team size/decade cell has zero papers, leave it blank or mark as missing rather than imputing.",
+  "view": "Use a 10×5 heatmap with team_size on the y-axis and decade on the x-axis, colored by weighted mean disruption. Keep the decade order chronological and team_size ascending. Enable hover tooltips that display the aggregated paper count and the exact mean disruption for each cell, plus the underlying sum_d if helpful. This encoding directly answers how mean disruption varies across team size and decade while letting counts communicate reliability; a heatmap is the clearest compact comparison for the requested matrix.",
+  "reused": false,
+  "data_id": "32923e08e72f",
+  "summary": "Mean disruption is computed for 50 complete decade-team cells across 1960s-2000s and team sizes 1-10, weighted by paper count; incomplete decades outside 1960-2009 are excluded. Across the grid, mean disruption ranges from 0.000457 at team size 10 in the 2000s to 0.032270 at team size 1 in the 1960s.",
+  "checks": {
+    "source_rows": 610,
+    "filtered_rows_1960_2009_team1_10": 500,
+    "complete_decades": [
+      1960,
+      1970,
+      1980,
+      1990,
+      2000
+    ],
+    "decade_year_counts": {
+      "1960": 10,
+      "1970": 10,
+      "1980": 10,
+      "1990": 10,
+      "2000": 10
+    },
+    "complete_filtered_rows": 500,
+    "aggregated_cells_present": 50,
+    "expected_cells": 50,
+    "grid_cells": 50,
+    "missing_cells": 0,
+    "zero_paper_cells": 0,
+    "total_papers_sum": 23986449,
+    "total_disruption_sum": 234112.84639609745,
+    "duplicate_source_keys_pub_year_team_size": 0,
+    "duplicate_filtered_keys_pub_year_team_size": 0,
+    "duplicate_complete_filtered_keys_pub_year_team_size": 0,
+    "min_mean_d": {
+      "cell_id": "10-2000",
+      "decade": 2000,
+      "team_size": 10,
+      "total_papers": 142835,
+      "mean_d": 0.00045726111282125384
+    },
+    "max_mean_d": {
+      "cell_id": "1-1960",
+      "decade": 1960,
+      "team_size": 1,
+      "total_papers": 439470,
+      "mean_d": 0.032269715998180355
+    },
+    "all_complete_decades_have_10_years": true
+  },
+  "review": "The aggregation matches the request: team sizes 1-10 are grouped across the five complete decades 1960s-2000s, means are weighted by paper count (sum_d / n), and no decade or team-size cell is missing.",
+  "estimated_usd": 0.0610807,
+  "model": "gpt-5.4-mini",
+  "finished": "2026-12-22T19:07:09+00:00"
+}

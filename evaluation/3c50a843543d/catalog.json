@@ -1,0 +1,34 @@
+{
+  "files": {
+    "sensitivity.csv": {
+      "rows": 610,
+      "columns": [
+        "pub_year",
+        "team_size",
+        "n",
+        "sum_d",
+        "sum_c"
+      ],
+      "examples": [
+        {
+          "pub_year": "1954",
+          "team_size": "1",
+          "n": "20887",
+          "sum_d": "1039.8040946458307",
+          "sum_c": "636735.0"
+        },
+        {
+          "pub_year": "1954",
+          "team_size": "2",
+          "n": "12169",
+          "sum_d": "505.19655223302254",
+          "sum_c": "423675.0"
+        }
+      ],
+      "sha256": "235e44feb1d00ad14a143882be377831dff2f9eed9008f2f842208e31b6e0c9a"
+    }
+  },
+  "source": {
+    "source": "Local CSV directory"
+  }
+}

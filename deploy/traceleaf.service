@@ -1,0 +1,37 @@
+[Unit]
+Description=TraceLeaf private research trial
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=traceleaf
+Group=traceleaf
+WorkingDirectory=/opt/traceleaf/explore
+Environment=HOME=/var/lib/traceleaf
+Environment=TRACELEAF_VISITOR=1
+Environment=TRACELEAF_SYSTEMD_CREDS=1
+LoadCredential=access:/etc/traceleaf/access
+Environment=TRACELEAF_REPLAY_ONLY=1
+Environment=CANVAS_RUNS=/var/lib/traceleaf/.local/state/whales-visitor/runs
+Environment=RUN_BUDGET_USD=20
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/traceleaf/trial.env
+StateDirectory=traceleaf
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/traceleaf
+ExecStartPre=/opt/traceleaf/explore/.venv/bin/python deploy/preflight.py --visitor
+ExecStartPre=/opt/traceleaf/explore/.venv/bin/python replay.py
+ExecStart=/opt/traceleaf/explore/.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 4178 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

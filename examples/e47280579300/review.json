@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The counts are numerically consistent: all 300 works are assigned, field totals sum to 300, and subfield totals also sum to 300 across 13 fields and 34 subfields.",
+  "repair": ""
+}

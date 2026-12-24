@@ -1,0 +1,6 @@
+{
+  "title": "Median Team Size by Year",
+  "reuse": false,
+  "method": "Use works.csv only. For each publication year, keep works with a non-missing numeric team_size; exclude rows where team_size is blank/null. Compute: (1) median team_size by year, (2) sample_size = number of works with known team_size in that year, and (3) missing_count = total works in that year minus sample_size. Filter to years with sample_size >= 5. Use team_size as a count of authors per work and year as integer publication year. Add integrity checks: confirm team_size parses as numeric; report years with zero/low coverage only through exclusion; do not use authorship.csv unless recomputing team size is necessary, and never mix inferred counts with recorded team_size.",
+  "view": "Use a line chart or dot-and-line plot with publication year on the x-axis and median team size on the y-axis. Show one mark per year that meets the sample threshold, connected by a line for trend. On hover, display year, median team size, sample_size, and missing_count. This encoding is compact and directly supports year-to-year comparison while exposing coverage in the tooltip. If desired, add a faint secondary bar or tick to indicate sample size, but keep the median as the primary visual variable."
+}

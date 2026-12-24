@@ -1,0 +1,783 @@
+header {
+  height: 64px;
+}
+.branding {
+  cursor: pointer;
+}
+.logo {
+  background: var(--ink);
+}
+.scene {
+  background-color: var(--soft);
+  background-image: radial-gradient(var(--line) 0.85px, transparent 1px);
+}
+.shelf,
+.magazine,
+.paperStack,
+.reader,
+.cut {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.shelf {
+  flex: 1;
+}
+.tabs,
+.turn,
+.readhead,
+.readfoot,
+.readtools,
+.shelfPaper,
+.shelfPaper button,
+.sheet form,
+.groups > div,
+.paperCard > div,
+.stackList > div,
+.findPdf form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 18px;
+  margin: 10px 16px 0;
+}
+.tabs button {
+  color: var(--grey);
+  font-size: 13px;
+  padding: 7px 0 10px;
+  border-bottom: 2px solid transparent;
+}
+.tabs button.active {
+  color: var(--ink);
+  border-color: currentColor;
+}
+.library .scroll {
+  scrollbar-width: thin;
+  padding: 12px;
+}
+.editions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 5px 0 16px;
+  border-bottom: 4px double var(--line);
+}
+.edition {
+  min-width: 0;
+  display: block;
+  transition: transform 0.15s;
+}
+.edition:hover {
+  transform: translateY(-4px);
+}
+.cover {
+  container-type: inline-size;
+  height: 100%;
+  width: 100%;
+  color: var(--soft);
+  text-align: left;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  box-shadow:
+    inset 0 1px 1px #ffffff3a,
+    inset -3px 0 5px #0001;
+}
+.cover > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 3.3cqw;
+  margin: 0 7%;
+  padding: 5% 0;
+}
+.cover > div:first-child {
+  border-bottom: 1px solid #fff7;
+}
+.cover > div:last-child {
+  border-top: 1px solid #fff7;
+}
+.cover span {
+  font-size: 2.7cqw;
+  font-weight: 400;
+}
+.cover strong {
+  font:
+    normal 11.6cqw/0.98 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+  width: 91%;
+  padding: 4% 0 0 7%;
+  overflow-wrap: anywhere;
+}
+.cover svg {
+  display: block;
+  min-height: 0;
+  flex: 1;
+  align-self: center;
+  width: 90%;
+  height: auto;
+  stroke: var(--soft);
+  stroke-width: 0.62;
+  fill: none;
+}
+.edition .cover {
+  aspect-ratio: 0.73;
+  box-shadow:
+    0 5px 7px #18301b20,
+    2px 1px 0 var(--line);
+}
+.shelf .label {
+  margin: 18px 0 7px;
+  padding-left: 4px;
+}
+.shelf .saved {
+  margin: 0 0 4px;
+  padding: 7px 4px;
+}
+.shelf .saved img {
+  width: 55px;
+  height: 45px;
+}
+.shelf .saved span {
+  font-size: 12px;
+}
+.shelfPaper {
+  margin-bottom: 8px;
+  padding: 4px;
+  border-radius: 6px;
+}
+.shelfPaper:hover {
+  background: var(--soft);
+}
+.shelfPaper button:first-child {
+  min-width: 0;
+  flex: 1;
+  justify-content: start;
+}
+.shelfPaper span,
+.stackList span,
+.paperCard b {
+  font-size: 12px;
+  text-align: left;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.shelfPaper button:last-child svg {
+  width: 15px;
+  color: var(--grey);
+}
+.paper-thumb {
+  width: 40px;
+  height: 53px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: var(--paper);
+  box-shadow: 0 1px 3px #13271a24;
+  outline: 1px solid #2221;
+}
+.paper-type {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  font: 11px Georgia;
+  color: var(--grey);
+  background: var(--soft);
+  gap: 5px;
+}
+.groups,
+.compose {
+  font-size: 13px;
+  display: grid;
+  gap: 10px;
+  margin: 5px 0 14px;
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 8px;
+}
+.groups select {
+  min-width: 0;
+  flex: 1;
+}
+.compose small span {
+  float: right;
+}
+.compose input,
+.groups input {
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--ink);
+}
+.compose input:not([type="range"]),
+.sheet input:not([type="checkbox"]),
+.plan textarea,
+.findPdf input {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  min-width: 0;
+  flex: 1;
+}
+button.solid {
+  padding: 8px 13px;
+  color: var(--paper);
+  border-radius: 7px;
+  background: var(--ink);
+  font-size: 13px;
+}
+button.solid:hover {
+  background: var(--ink);
+}
+.readhead,
+.turn,
+.readfoot,
+.readtools {
+  flex-shrink: 0;
+  padding: 9px 15px;
+  min-height: 42px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.turn,
+.readfoot {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+}
+.readhead b,
+.readfoot span,
+.cut span,
+.cut small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.readhead b {
+  flex: 1;
+}
+.turn {
+  gap: 18px;
+}
+.turn button:hover,
+.cut button:hover {
+  text-decoration: underline;
+}
+.leaves {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  animation: leaf 0.23s ease-out;
+  background: var(--soft);
+}
+@keyframes leaf {
+  from {
+    opacity: 0.68;
+    transform: perspective(900px) rotateY(-3deg);
+  }
+}
+.leaves:after {
+  content: "";
+  position: absolute;
+  inset: 0 47%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #32220e20 50%,
+    #ccbda038 51%,
+    transparent
+  );
+  pointer-events: none;
+}
+.contents {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  cursor: default;
+  scrollbar-width: thin;
+}
+.contents h2,
+.detailPaper h3,
+.noPDF h3 {
+  font:
+    normal 33px/1.07 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+}
+.contents p {
+  font:
+    17px/1.4 Georgia,
+    serif;
+  color: var(--grey);
+  margin: 12px 0 17px;
+}
+.contents:not(.guide) button {
+  border-top: 1px solid var(--line);
+  gap: 12px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 11px 0;
+}
+.contents button span {
+  flex: 1;
+}
+.contents em {
+  font: italic 16px Georgia;
+  color: var(--grey);
+}
+.contents svg {
+  width: 14px;
+}
+.plate {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+}
+.plate button {
+  width: 71%;
+}
+.plate .paper-thumb {
+  width: 100%;
+  height: 364px;
+  object-fit: contain;
+  box-shadow: 0 10px 16px #13140c19;
+}
+.guide h2 {
+  font-size: 25px;
+  margin: 20px 0 10px;
+}
+.guide button {
+  align-self: flex-start;
+  margin: 5px 0 12px;
+}
+article.issue,
+article.paper,
+article.stack,
+article.clip,
+article.asset {
+  overflow: hidden;
+  border-radius: 9px;
+}
+.paperCard {
+  padding: 15px;
+  display: grid;
+  grid-template-rows: 1fr 26px;
+  gap: 12px;
+  height: 100%;
+}
+.paperCard b {
+  font-size: 14px;
+  line-height: 1.24;
+  margin-bottom: 6px;
+}
+.paperCard small {
+  font-size: 11px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.paperCard > div {
+  gap: 12px;
+  font-size: 13px;
+  min-width: 0;
+}
+.paperCard > div:first-child {
+  align-items: flex-start;
+}
+.paperCard .paper-thumb {
+  width: 66px;
+  height: 91px;
+}
+.stackList,
+.pdfscroll,
+.textpage,
+.detailPaper,
+.records {
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.stackList > div {
+  height: 55px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+}
+.stackList > div:hover {
+  background: var(--soft);
+}
+.stackList button:first-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.stackList span {
+  -webkit-line-clamp: 2;
+}
+.stackList svg {
+  width: 14px;
+}
+.detailPaper h3 {
+  font-size: 22px;
+  margin: 12px 0;
+}
+.library .detailPaper {
+  padding: 12px 19px 35px;
+  overflow-wrap: anywhere;
+}
+.detailPaper p,
+.detailPaper a,
+.detailPaper button {
+  font-size: 13px;
+}
+.detailPaper h4 {
+  margin: 23px 0 7px;
+}
+.detailPaper .paper-thumb {
+  width: 96px;
+  height: 127px;
+}
+.reader {
+  background: var(--paper);
+  overflow: hidden;
+}
+.reader.focused {
+  position: fixed;
+  z-index: 7;
+  left: 0;
+  top: 64px;
+  bottom: 0;
+  width: min(46vw, 700px);
+  height: auto;
+  border-right: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.focusReturn {
+  width: 100%;
+  height: 100%;
+  background: var(--soft);
+}
+.readerBody {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+.readtools {
+  padding: 4px 10px;
+  gap: 5px;
+  min-height: 38px;
+}
+.readtools button,
+.readhead button {
+  min-width: 27px;
+  padding: 5px;
+  border-radius: 5px;
+}
+.readtools button:hover,
+.readtools button.active,
+.readhead button:hover {
+  background: var(--soft);
+}
+.readfoot {
+  min-height: 35px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.readfoot select {
+  max-width: 42%;
+}
+.pdfscroll {
+  background: var(--soft);
+  padding: 12px;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+.pdfpage {
+  position: relative;
+  background: var(--paper);
+  box-shadow: 0 1px 6px #0002;
+}
+.pdfpage canvas {
+  width: 100%;
+  display: block;
+}
+.pdfpage.clip,
+.pdfpage.highlight {
+  cursor: crosshair;
+}
+.mark,
+.cropping,
+.pdfhit {
+  position: absolute;
+  border-radius: 0;
+  background: #ffdf4559;
+  border: 1px solid #c89b2e6e;
+}
+.mark:hover {
+  background: #ffda134a;
+  outline: 1px solid var(--grey);
+}
+.cropping,
+.pdfhit {
+  pointer-events: none;
+}
+.cropping {
+  background: #48af9d26;
+  border: 1.5px solid var(--ink);
+}
+.pdfhit {
+  background: #ffb40055;
+}
+.findPdf {
+  padding: 9px 15px;
+  overflow: auto;
+  max-height: 46%;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  user-select: text;
+}
+.findPdf input {
+  padding: 7px;
+}
+.hits,
+.reply {
+  margin-top: 9px;
+}
+.hits button,
+.reply button {
+  margin: 3px;
+  padding: 3px 7px;
+  background: var(--soft);
+  border-radius: 3px;
+}
+.textpage,
+.noPDF {
+  background: var(--paper);
+  padding: 24px;
+  user-select: text;
+  line-height: 1.7;
+}
+.textpage button {
+  position: sticky;
+  top: 0;
+  background: var(--soft);
+  padding: 8px;
+}
+.cut {
+  padding: 12px;
+  gap: 10px;
+}
+.cut p,
+.cut img {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  user-select: text;
+  object-fit: contain;
+}
+.cut p {
+  font:
+    16px/1.48 Georgia,
+    serif;
+}
+.cut button {
+  font-size: 12px;
+  color: var(--ink);
+  justify-content: flex-start;
+}
+article.stroke,
+article.shape,
+article.text {
+  background: none;
+  box-shadow: none;
+  border-radius: 1px;
+  outline: none;
+}
+article.shape {
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+}
+article.text p,
+article.text textarea {
+  width: 100%;
+  height: 100%;
+  padding: 6px 9px;
+  margin: 0;
+  resize: none;
+  font:
+    17px/1.45 Arial,
+    sans-serif;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+article.stroke.chosen,
+article.shape.chosen,
+article.text.chosen {
+  outline: 1px dashed var(--ink);
+}
+.scene.marker,
+.scene.pencil,
+.scene.shape,
+.scene.connector {
+  cursor: crosshair;
+}
+.scene.text {
+  cursor: text;
+}
+.area select {
+  font-size: 12px;
+  cursor: pointer;
+}
+.areabar {
+  gap: 9px;
+  font-size: 12px;
+}
+.foot {
+  justify-content: flex-end;
+}
+.foot button.takeSelection {
+  background: var(--soft);
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+.bar {
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.floating .ask {
+  width: min(585px, calc(100% - 280px));
+}
+.home .project {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.project b {
+  flex: 1;
+  text-align: left;
+}
+.home label,
+.home label input {
+  width: 100%;
+  display: block;
+  margin: 12px 0;
+}
+.home form {
+  margin: 18px 0;
+}
+.sources {
+  width: min(800px, 90vw);
+}
+.sheet p {
+  overflow-wrap: anywhere;
+}
+.records {
+  max-height: 31vh;
+  margin: 12px 0;
+}
+.records table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  text-align: left;
+}
+.records th,
+.records td {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.records th {
+  position: sticky;
+  top: 0;
+  background: var(--soft);
+}
+.records tbody tr {
+  cursor: pointer;
+}
+.records tr:hover {
+  background: var(--soft);
+}
+.plan textarea {
+  width: 100%;
+  height: 78px;
+  resize: vertical;
+}
+.plan details {
+  max-height: 20vh;
+  overflow: auto;
+}
+.warning {
+  background: var(--soft);
+  padding: 10px;
+}
+.warning button {
+  margin: 8px;
+}
+@media (max-width: 940px) {
+  .status {
+    display: none;
+  }
+  .bar .icon {
+    width: 29px;
+  }
+  .floating .ask {
+    left: 12px;
+    transform: none;
+    min-width: 0;
+    width: calc(100% - 170px);
+  }
+}
+.mark.target {
+  outline: 2px solid var(--grey);
+}
+.spacePan .live .viz {
+  pointer-events: none;
+}
+.stop,
+.trayEntry > button:last-child:not(.material) {
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.picked > div {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 4px;
+}
+.picked button:not(.solid) {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  margin-top: 7px;
+}
+.picked p {
+  font-size: 12px;
+  color: var(--grey);
+  margin-bottom: 2px;
+}
+.picked .solid {
+  margin-top: 16px;
+}

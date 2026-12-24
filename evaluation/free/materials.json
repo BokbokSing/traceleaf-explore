@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "Paper",
+    "text": "Science of science",
+    "source": "https://doi.org/10.1126/science.aao0185"
+  },
+  {
+    "kind": "Paper",
+    "text": "Papers and patents are becoming less disruptive over time",
+    "source": "https://doi.org/10.1038/s41586-022-05543-x"
+  },
+  {
+    "kind": "Paper",
+    "text": "Altmetrics and societal impact measurements: Match or mismatch? A literature review",
+    "source": "https://doi.org/10.3145/epi.2020.ene.02"
+  },
+  {
+    "kind": "Hypothesis",
+    "text": "Review papers have a higher median citation count than articles in this sample."
+  }
+]

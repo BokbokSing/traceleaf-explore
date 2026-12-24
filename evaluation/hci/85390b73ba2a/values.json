@@ -1,0 +1,612 @@
+{
+  "summary": "n=18; team size and category count show a weak descriptive association (Pearson r=0.04, Spearman ρ=0.02). The sample is a relevance-ranked arXiv search set, so this is descriptive only, not population inference.",
+  "data": {
+    "plot": {
+      "type": "scatter",
+      "x": "team_size",
+      "y": "category_count",
+      "jitter": {
+        "x": "x_jitter",
+        "y": "y_jitter"
+      },
+      "encoding": {
+        "color": "category_count",
+        "tooltip_fields": [
+          "work_id",
+          "title",
+          "year",
+          "authors",
+          "team_size",
+          "category_count",
+          "url"
+        ]
+      }
+    },
+    "records": [
+      {
+        "work_id": "A2512.18388",
+        "title": "Exploration vs. Fixation: Scaffolding Divergent and Convergent Thinking for Human-AI Co-Creation with Generative Models",
+        "year": 2025,
+        "team_size": 7,
+        "category_count": 2,
+        "team_size_j": 6.97,
+        "category_count_j": 2.09,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 1,
+        "tie_cat_rank": 6,
+        "team_tie_size": 2,
+        "cat_tie_size": 8,
+        "authors": "Chao Wen | Tung Phung | Pronita Mehrotra | Sumit Gulwani | Roger E. Beaty | Tomohiro Nagashima | Adish Singla",
+        "url": "https://arxiv.org/abs/2512.18388v2",
+        "exception": true
+      },
+      {
+        "work_id": "A2404.18479",
+        "title": "ChatGPT as an inventor: Eliciting the strengths and weaknesses of current large language models against humans in engineering design",
+        "year": 2024,
+        "team_size": 7,
+        "category_count": 1,
+        "team_size_j": 7.03,
+        "category_count_j": 1.09,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 2,
+        "tie_cat_rank": 6,
+        "team_tie_size": 2,
+        "cat_tie_size": 8,
+        "authors": "Daniel Nygård Ege | Henrik H. Øvrebø | Vegar Stubberud | Martin Francis Berg | Christer Elverum | Martin Steinert | Håvard Vestad",
+        "url": "https://arxiv.org/abs/2404.18479v1",
+        "exception": true
+      },
+      {
+        "work_id": "A2501.18588",
+        "title": "Inkspire: Supporting Design Exploration with Generative AI through Analogical Sketching",
+        "year": 2025,
+        "team_size": 6,
+        "category_count": 4,
+        "team_size_j": 6.03,
+        "category_count_j": 4.0,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 2,
+        "tie_cat_rank": 1,
+        "team_tie_size": 2,
+        "cat_tie_size": 1,
+        "authors": "David Chuan-En Lin | Hyeonsu B. Kang | Nikolas Martelaro | Aniket Kittur | Yan-Ying Chen | Matthew K. Hong",
+        "url": "https://arxiv.org/abs/2501.18588v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2502.05870",
+        "title": "Understanding Design Fixation in Generative AI",
+        "year": 2025,
+        "team_size": 6,
+        "category_count": 1,
+        "team_size_j": 5.97,
+        "category_count_j": 0.79,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 1,
+        "tie_cat_rank": 1,
+        "team_tie_size": 2,
+        "cat_tie_size": 8,
+        "authors": "Liuqing Chen | Yaxuan Song | Chunyuan Zheng | Qianzhi Jing | Preben Hansen | Lingyun Sun",
+        "url": "https://arxiv.org/abs/2502.05870v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2601.18759",
+        "title": "UI Remix: Supporting UI Design Through Interactive Example Retrieval and Remixing",
+        "year": 2026,
+        "team_size": 5,
+        "category_count": 1,
+        "team_size_j": 5.03,
+        "category_count_j": 1.03,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 2,
+        "tie_cat_rank": 5,
+        "team_tie_size": 2,
+        "cat_tie_size": 8,
+        "authors": "Junling Wang | Hongyi Lan | Xiaotian Su | Mustafa Doga Dogan | April Yi Wang",
+        "url": "https://arxiv.org/abs/2601.18759v2",
+        "exception": false
+      },
+      {
+        "work_id": "A2403.11164",
+        "title": "The Effects of Generative AI on Design Fixation and Divergent Thinking",
+        "year": 2024,
+        "team_size": 5,
+        "category_count": 1,
+        "team_size_j": 4.97,
+        "category_count_j": 0.85,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 1,
+        "tie_cat_rank": 2,
+        "team_tie_size": 2,
+        "cat_tie_size": 8,
+        "authors": "Samangi Wadinambiarachchi | Ryan M. Kelly | Saumya Pareek | Qiushi Zhou | Eduardo Velloso",
+        "url": "https://arxiv.org/abs/2403.11164v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2210.11603",
+        "title": "3DALL-E: Integrating Text-to-Image AI in 3D Design Workflows",
+        "year": 2022,
+        "team_size": 4,
+        "category_count": 5,
+        "team_size_j": 3.91,
+        "category_count_j": 5.0,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 3,
+        "tie_cat_rank": 1,
+        "team_tie_size": 8,
+        "cat_tie_size": 1,
+        "authors": "Vivian Liu | Jo Vermeulen | George Fitzmaurice | Justin Matejka",
+        "url": "https://arxiv.org/abs/2210.11603v2",
+        "exception": true
+      },
+      {
+        "work_id": "A2602.09423",
+        "title": "Beyond Input-Output: Rethinking Creativity through Design-by-Analogy in Human-AI Collaboration",
+        "year": 2026,
+        "team_size": 4,
+        "category_count": 2,
+        "team_size_j": 4.03,
+        "category_count_j": 2.03,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 5,
+        "tie_cat_rank": 5,
+        "team_tie_size": 8,
+        "cat_tie_size": 8,
+        "authors": "Xuechen Li | Shuai Zhang | Nan Cao | Qing Chen",
+        "url": "https://arxiv.org/abs/2602.09423v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2603.27550",
+        "title": "Drag or Traction: Understanding How Designers Appropriate Friction in AI Ideation Outputs",
+        "year": 2026,
+        "team_size": 4,
+        "category_count": 2,
+        "team_size_j": 4.21,
+        "category_count_j": 2.21,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 8,
+        "tie_cat_rank": 8,
+        "team_tie_size": 8,
+        "cat_tie_size": 8,
+        "authors": "A. Baki Kocaballi | Joseph Kizana | Sharon Stein | Simon Buckingham Shum",
+        "url": "https://arxiv.org/abs/2603.27550v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2506.24085",
+        "title": "Imagine for Me: Creative Conceptual Blending of Real Images and Text via Blended Attention",
+        "year": 2025,
+        "team_size": 4,
+        "category_count": 2,
+        "team_size_j": 4.09,
+        "category_count_j": 2.15,
+        "primary_category": "cs.CV",
+        "tie_team_rank": 6,
+        "tie_cat_rank": 7,
+        "team_tie_size": 8,
+        "cat_tie_size": 8,
+        "authors": "Wonwoong Cho | Yanxia Zhang | Yan-Ying Chen | David I. Inouye",
+        "url": "https://arxiv.org/abs/2506.24085v2",
+        "exception": false
+      },
+      {
+        "work_id": "A2203.03827",
+        "title": "GANSpiration: Balancing Targeted and Serendipitous Inspiration in User Interface Design with Style-Based Generative Adversarial Network",
+        "year": 2022,
+        "team_size": 4,
+        "category_count": 2,
+        "team_size_j": 3.97,
+        "category_count_j": 1.97,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 4,
+        "tie_cat_rank": 4,
+        "team_tie_size": 8,
+        "cat_tie_size": 8,
+        "authors": "Mohammad Amin Mozaffari | Xinyuan Zhang | Jinghui Cheng | Jin L. C. Guo",
+        "url": "https://arxiv.org/abs/2203.03827v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2106.01592",
+        "title": "Data-Driven Design-by-Analogy: State of the Art and Future Directions",
+        "year": 2021,
+        "team_size": 4,
+        "category_count": 2,
+        "team_size_j": 3.85,
+        "category_count_j": 1.91,
+        "primary_category": "cs.AI",
+        "tie_team_rank": 2,
+        "tie_cat_rank": 3,
+        "team_tie_size": 8,
+        "cat_tie_size": 8,
+        "authors": "Shuo Jiang | Jie Hu | Kristin L. Wood | Jianxi Luo",
+        "url": "https://arxiv.org/abs/2106.01592v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2001.02746",
+        "title": "Spinneret: Aiding Creative Ideation through Non-Obvious Concept Associations",
+        "year": 2020,
+        "team_size": 4,
+        "category_count": 2,
+        "team_size_j": 3.79,
+        "category_count_j": 1.79,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 1,
+        "tie_cat_rank": 1,
+        "team_tie_size": 8,
+        "cat_tie_size": 8,
+        "authors": "Suyun \"Sandra\" Bae | Oh-Hyun Kwon | Senthil Chandrasegaran | Kwan-Liu Ma",
+        "url": "https://arxiv.org/abs/2001.02746v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2507.15559",
+        "title": "FlowForge: Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold",
+        "year": 2025,
+        "team_size": 4,
+        "category_count": 1,
+        "team_size_j": 4.15,
+        "category_count_j": 1.21,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 7,
+        "tie_cat_rank": 8,
+        "team_tie_size": 8,
+        "cat_tie_size": 8,
+        "authors": "Pan Hao | Dongyeop Kang | Nicholas Hinds | Qianwen Wang",
+        "url": "https://arxiv.org/abs/2507.15559v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2603.24768",
+        "title": "Supervising Ralph Wiggum: Exploring a Metacognitive Co-Regulation Agentic AI Loop for Engineering Design",
+        "year": 2026,
+        "team_size": 3,
+        "category_count": 1,
+        "team_size_j": 3.06,
+        "category_count_j": 1.15,
+        "primary_category": "cs.AI",
+        "tie_team_rank": 3,
+        "tie_cat_rank": 7,
+        "team_tie_size": 3,
+        "cat_tie_size": 8,
+        "authors": "Zeda Xu | Nikolas Martelaro | Christopher McComb",
+        "url": "https://arxiv.org/abs/2603.24768v2",
+        "exception": false
+      },
+      {
+        "work_id": "A2406.11125",
+        "title": "Conversational Agents as Catalysts for Critical Thinking: Challenging Design Fixation in Group Design",
+        "year": 2024,
+        "team_size": 3,
+        "category_count": 1,
+        "team_size_j": 2.94,
+        "category_count_j": 0.91,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 1,
+        "tie_cat_rank": 3,
+        "team_tie_size": 3,
+        "cat_tie_size": 8,
+        "authors": "Soohwan Lee | Seoyeong Hwang | Kyungho Lee",
+        "url": "https://arxiv.org/abs/2406.11125v1",
+        "exception": false
+      },
+      {
+        "work_id": "A2108.06451",
+        "title": "Fixation and Creativity in Data Visualization Design: Experiences and Perspectives of Practitioners",
+        "year": 2021,
+        "team_size": 3,
+        "category_count": 1,
+        "team_size_j": 3.0,
+        "category_count_j": 0.97,
+        "primary_category": "cs.HC",
+        "tie_team_rank": 2,
+        "tie_cat_rank": 4,
+        "team_tie_size": 3,
+        "cat_tie_size": 8,
+        "authors": "Paul Parsons | Prakash Shukla | Chorong Park",
+        "url": "https://arxiv.org/abs/2108.06451v1",
+        "exception": false
+      },
+      {
+        "work_id": "A1805.10852",
+        "title": "A Pragmatic AI Approach to Creating Artistic Visual Variations by Neural Style Transfer",
+        "year": 2018,
+        "team_size": 1,
+        "category_count": 2,
+        "team_size_j": 1.0,
+        "category_count_j": 1.85,
+        "primary_category": "cs.CY",
+        "tie_team_rank": 1,
+        "tie_cat_rank": 2,
+        "team_tie_size": 1,
+        "cat_tie_size": 8,
+        "authors": "Chaehan So",
+        "url": "https://arxiv.org/abs/1805.10852v1",
+        "exception": false
+      }
+    ],
+    "tie_groups": {
+      "team_size": [
+        {
+          "value": 3,
+          "count": 3,
+          "work_ids": [
+            "A2406.11125",
+            "A2108.06451",
+            "A2603.24768"
+          ]
+        },
+        {
+          "value": 4,
+          "count": 8,
+          "work_ids": [
+            "A2001.02746",
+            "A2106.01592",
+            "A2210.11603",
+            "A2203.03827",
+            "A2602.09423",
+            "A2506.24085",
+            "A2507.15559",
+            "A2603.27550"
+          ]
+        },
+        {
+          "value": 5,
+          "count": 2,
+          "work_ids": [
+            "A2403.11164",
+            "A2601.18759"
+          ]
+        },
+        {
+          "value": 6,
+          "count": 2,
+          "work_ids": [
+            "A2502.05870",
+            "A2501.18588"
+          ]
+        },
+        {
+          "value": 7,
+          "count": 2,
+          "work_ids": [
+            "A2512.18388",
+            "A2404.18479"
+          ]
+        }
+      ],
+      "category_count": [
+        {
+          "value": 1,
+          "count": 8,
+          "work_ids": [
+            "A2502.05870",
+            "A2403.11164",
+            "A2406.11125",
+            "A2108.06451",
+            "A2601.18759",
+            "A2404.18479",
+            "A2603.24768",
+            "A2507.15559"
+          ]
+        },
+        {
+          "value": 2,
+          "count": 8,
+          "work_ids": [
+            "A2001.02746",
+            "A1805.10852",
+            "A2106.01592",
+            "A2203.03827",
+            "A2602.09423",
+            "A2512.18388",
+            "A2506.24085",
+            "A2603.27550"
+          ]
+        }
+      ]
+    },
+    "ranked_by_team_size": [
+      {
+        "work_id": "A2512.18388",
+        "title": "Exploration vs. Fixation: Scaffolding Divergent and Convergent Thinking for Human-AI Co-Creation with Generative Models",
+        "year": 2025,
+        "team_size": 7,
+        "category_count": 2,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2404.18479",
+        "title": "ChatGPT as an inventor: Eliciting the strengths and weaknesses of current large language models against humans in engineering design",
+        "year": 2024,
+        "team_size": 7,
+        "category_count": 1,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2501.18588",
+        "title": "Inkspire: Supporting Design Exploration with Generative AI through Analogical Sketching",
+        "year": 2025,
+        "team_size": 6,
+        "category_count": 4,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2502.05870",
+        "title": "Understanding Design Fixation in Generative AI",
+        "year": 2025,
+        "team_size": 6,
+        "category_count": 1,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2601.18759",
+        "title": "UI Remix: Supporting UI Design Through Interactive Example Retrieval and Remixing",
+        "year": 2026,
+        "team_size": 5,
+        "category_count": 1,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2403.11164",
+        "title": "The Effects of Generative AI on Design Fixation and Divergent Thinking",
+        "year": 2024,
+        "team_size": 5,
+        "category_count": 1,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2210.11603",
+        "title": "3DALL-E: Integrating Text-to-Image AI in 3D Design Workflows",
+        "year": 2022,
+        "team_size": 4,
+        "category_count": 5,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2602.09423",
+        "title": "Beyond Input-Output: Rethinking Creativity through Design-by-Analogy in Human-AI Collaboration",
+        "year": 2026,
+        "team_size": 4,
+        "category_count": 2,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2603.27550",
+        "title": "Drag or Traction: Understanding How Designers Appropriate Friction in AI Ideation Outputs",
+        "year": 2026,
+        "team_size": 4,
+        "category_count": 2,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2506.24085",
+        "title": "Imagine for Me: Creative Conceptual Blending of Real Images and Text via Blended Attention",
+        "year": 2025,
+        "team_size": 4,
+        "category_count": 2,
+        "primary_category": "cs.CV"
+      },
+      {
+        "work_id": "A2203.03827",
+        "title": "GANSpiration: Balancing Targeted and Serendipitous Inspiration in User Interface Design with Style-Based Generative Adversarial Network",
+        "year": 2022,
+        "team_size": 4,
+        "category_count": 2,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2106.01592",
+        "title": "Data-Driven Design-by-Analogy: State of the Art and Future Directions",
+        "year": 2021,
+        "team_size": 4,
+        "category_count": 2,
+        "primary_category": "cs.AI"
+      },
+      {
+        "work_id": "A2001.02746",
+        "title": "Spinneret: Aiding Creative Ideation through Non-Obvious Concept Associations",
+        "year": 2020,
+        "team_size": 4,
+        "category_count": 2,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2507.15559",
+        "title": "FlowForge: Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold",
+        "year": 2025,
+        "team_size": 4,
+        "category_count": 1,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2603.24768",
+        "title": "Supervising Ralph Wiggum: Exploring a Metacognitive Co-Regulation Agentic AI Loop for Engineering Design",
+        "year": 2026,
+        "team_size": 3,
+        "category_count": 1,
+        "primary_category": "cs.AI"
+      },
+      {
+        "work_id": "A2406.11125",
+        "title": "Conversational Agents as Catalysts for Critical Thinking: Challenging Design Fixation in Group Design",
+        "year": 2024,
+        "team_size": 3,
+        "category_count": 1,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A2108.06451",
+        "title": "Fixation and Creativity in Data Visualization Design: Experiences and Perspectives of Practitioners",
+        "year": 2021,
+        "team_size": 3,
+        "category_count": 1,
+        "primary_category": "cs.HC"
+      },
+      {
+        "work_id": "A1805.10852",
+        "title": "A Pragmatic AI Approach to Creating Artistic Visual Variations by Neural Style Transfer",
+        "year": 2018,
+        "team_size": 1,
+        "category_count": 2,
+        "primary_category": "cs.CY"
+      }
+    ],
+    "association": {
+      "pearson_r": 0.03582871819500097,
+      "pearson_p": 0.8877593717457052,
+      "spearman_rho": 0.022656357294406286,
+      "spearman_p": 0.9288968751040487
+    },
+    "exceptions": {
+      "max_team_size": 7,
+      "max_category_count": 5,
+      "largest_team_not_largest_category": [
+        "A2404.18479",
+        "A2512.18388"
+      ],
+      "largest_category_not_largest_team": [
+        "A2210.11603"
+      ]
+    }
+  },
+  "checks": {
+    "sample_size": 18,
+    "columns_expected": [
+      "work_id",
+      "title",
+      "year",
+      "team_size",
+      "authors",
+      "primary_category",
+      "category_count",
+      "url"
+    ],
+    "columns_match_expected": true,
+    "duplicate_rows": 0,
+    "duplicate_work_ids": 0,
+    "rows_with_any_missing": 0,
+    "parse_missing": {
+      "year": 0,
+      "team_size": 0,
+      "category_count": 0
+    },
+    "team_size_min": 1,
+    "team_size_max": 7,
+    "category_count_min": 1,
+    "category_count_max": 5,
+    "pearson_r": 0.03582871819500097,
+    "spearman_rho": 0.022656357294406286,
+    "max_team_size": 7,
+    "max_category_count": 5,
+    "largest_team_only_count": 2,
+    "largest_category_only_count": 1,
+    "unique_team_size_values": 6,
+    "unique_category_count_values": 4
+  }
+}

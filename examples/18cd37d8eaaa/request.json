@@ -1,0 +1,6 @@
+{
+  "id": "18cd37d8eaaa",
+  "question": "Among the 60 works with the highest total degree in the internal citation network, show the directed citations between them. Use a force layout. Color by field, let me drag nodes, and reveal a paper's title and neighbors on hover. Keep the field and subfield for later comparisons.",
+  "parent": null,
+  "created": "2026-12-22T18:52:12+00:00"
+}

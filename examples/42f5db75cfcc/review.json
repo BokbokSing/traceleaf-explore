@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The computed network is numerically consistent with the request: 60 retained nodes, 418 induced directed edges, 0 isolated nodes, and all edge endpoints remain within the selected works set.",
+  "repair": ""
+}

@@ -1,0 +1,10 @@
+{
+  "id": "6bb9849c78f9",
+  "question": "Keep exactly the same data and method. Add an interactive way to find one paper by title and highlight its position without hiding the rest. Keep the individual details accessible.",
+  "parent": "85390b73ba2a",
+  "created": "2026-12-24T10:01:46+00:00",
+  "limit_usd": 0.5,
+  "project": "default",
+  "work_ids": [],
+  "collection": "hci"
+}

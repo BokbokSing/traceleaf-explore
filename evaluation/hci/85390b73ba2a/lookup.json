@@ -1,0 +1,32 @@
+{
+  "Plot.plot": [
+    "Plot.plot"
+  ],
+  "Plot.dot": [
+    "Plot.Dot",
+    "Plot.dot",
+    "Plot.dotX",
+    "Plot.dotY"
+  ],
+  "Plot.text": [
+    "Plot.Text",
+    "Plot.text",
+    "Plot.textX",
+    "Plot.textY"
+  ],
+  "Plot.ruleY": [
+    "Plot.RuleY",
+    "Plot.ruleY"
+  ],
+  "Plot.linearRegressionY": [
+    "Plot.linearRegressionY"
+  ],
+  "d3.sort": [
+    "d3.sort"
+  ],
+  "d3.group": [
+    "d3.group",
+    "d3.groups",
+    "d3.groupSort"
+  ]
+}

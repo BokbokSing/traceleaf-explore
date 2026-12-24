@@ -1,0 +1,24 @@
+{
+  "visible": 25,
+  "marks": 25,
+  "text": [
+    "review",
+    "article",
+    "0",
+    "50",
+    "100",
+    "150",
+    "Median cited_by_count",
+    "Work type",
+    "130.0",
+    "39.0",
+    "Hover bars for counts and medians"
+  ],
+  "outside": [],
+  "event_targets": 2,
+  "hit": 2,
+  "invalid": false,
+  "controls": 0,
+  "scroll_height": 558,
+  "scroll_width": 900
+}

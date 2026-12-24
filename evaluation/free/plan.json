@@ -1,0 +1,6 @@
+{
+  "title": "Review vs Article Citation Medians",
+  "reuse": false,
+  "method": "From works.csv, keep only rows where type is exactly 'review' or 'article'. Cast cited_by_count to integer and drop rows with missing or non-numeric cited_by_count or missing type. For each type, compute the sample size n and the median cited_by_count. Then compare the two medians to determine whether 'review' is higher than 'article'. Use only this local sample; do not join to other files. Integrity checks: verify both groups are present, confirm cited_by_count is numeric, and report n for each group alongside the medians.",
+  "view": "Use a simple bar chart with type on the x-axis and median cited_by_count on the y-axis. Encode one bar per group ('review', 'article'). Add hover tooltips that show the group label, count n, and median cited_by_count. This directly supports the comparison while keeping the size of each group visible. If desired, sort bars by median value descending so the higher-median type is easier to spot."
+}

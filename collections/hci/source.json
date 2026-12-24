@@ -1,0 +1,7 @@
+{
+  "source": "https://export.arxiv.org/api/query?search_query=all:%22design%20fixation%22&start=0&max_results=18",
+  "retrieved": "2026-12-23T08:09:36Z",
+  "works": 18,
+  "population": "arXiv search for the phrase “design fixation”. First 18 records, API relevance order. Original submission year and authors on the returned version. Includes related papers. This is a search sample, not a census.",
+  "category_count": "Number of arXiv subject codes on a record. These are indexing labels, not independent measures of interdisciplinarity."
+}

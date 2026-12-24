@@ -1,0 +1,22 @@
+{
+  "source": "https://api.openalex.org/works",
+  "params": {
+    "filter": "cites:W2913773162",
+    "sort": "cited_by_count:desc",
+    "per_page": 100,
+    "select": "id,doi,display_name,publication_year,cited_by_count,primary_topic,referenced_works,authorships,type"
+  },
+  "pages": [
+    1,
+    2,
+    3
+  ],
+  "retrieved": "2026-12-22T18:39:54.559171+00:00",
+  "works": 300,
+  "internal_citations": 864,
+  "authorships": 1318,
+  "population": "High-citation works citing Wu et al. (2019). Not a representative sample. Seed excluded.",
+  "edges": "Unique directed references between retained works only. Includes isolated works in works.csv.",
+  "team_size": "Count of distinct author IDs in returned authorships. Missing for works with no author IDs. Truncation and missing IDs can undercount.",
+  "license": "OpenAlex metadata, CC0. https://openalex.org/"
+}

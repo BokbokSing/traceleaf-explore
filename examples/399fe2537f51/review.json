@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The computed yearly medians are internally consistent with the stated rule: they use only works with numeric team_size, filter to years with sample_size >= 5, and provide sample_size plus missing_count for hover context.",
+  "repair": ""
+}

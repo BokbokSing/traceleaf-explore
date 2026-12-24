@@ -1,0 +1,28 @@
+{
+  "python": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "javascript": {
+    "d3": {
+      "package": "d3",
+      "version": "7.9.2"
+    },
+    "Plot": {
+      "package": "@observablehq/plot",
+      "version": "0.6.19"
+    }
+  },
+  "indexed_exports": {
+    "d3": 578,
+    "Plot": 167
+  },
+  "native": [
+    "Python standard library",
+    "DOM",
+    "SVG",
+    "Canvas",
+    "custom local algorithms"
+  ]
+}

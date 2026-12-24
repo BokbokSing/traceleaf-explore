@@ -1,0 +1,4 @@
+{
+  "valid": true,
+  "finding": "The view is usable: 18 papers are shown with a scatterplot of team size vs. subject categories, plus notes on exceptions and repeated values. No missing marks, severe overlap, or wrong encoding are visible. The relationship appears weak/descriptive, not causal or population-level. Minor clipping is not blocking."
+}

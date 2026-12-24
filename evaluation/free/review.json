@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The local sample supports the claim: reviews have a higher median cited_by_count than articles (130.0 vs 39.0), with group sizes n=15 reviews and n=261 articles.",
+  "repair": ""
+}

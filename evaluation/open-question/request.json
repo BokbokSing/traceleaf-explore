@@ -1,0 +1,9 @@
+{
+  "id": "fda0b7ada77a",
+  "question": "In this small research collection, do the papers with the most authors also cover more subject categories? Help me inspect individual exceptions, and make repeated values easy to distinguish. Choose the analysis and interactive representation that fit the data. Report the sample size and limitations.",
+  "parent": null,
+  "created": "2026-12-24T08:39:43+00:00",
+  "collection": "hci",
+  "limit_usd": 0.5,
+  "project": "generalization-test"
+}

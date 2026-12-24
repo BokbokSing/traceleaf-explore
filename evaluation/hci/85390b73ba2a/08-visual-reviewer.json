@@ -1,0 +1,4 @@
+{
+  "valid": true,
+  "finding": "No blocking defects. The scatterplot shows 18 papers with team size vs. subject-category count; the visible trend is weak, with clear exceptions (e.g., team size 7 with 1–2 categories, and max categories at team size 4). Repeated values are distinguishable via jitter/color. Limitation: relevance-ranked arXiv sample, descriptive only, not population inference."
+}

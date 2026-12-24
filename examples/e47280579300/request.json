@@ -1,0 +1,6 @@
+{
+  "id": "e47280579300",
+  "question": "How are the 300 works in this sample distributed by field and subfield? Show a space-filling treemap. Use only leaf counts to allocate area, make all the rectangles fill the plot and color them by field. No legend. Label large rectangles only if text fits, and reveal field, subfield and counts on hover.",
+  "parent": null,
+  "created": "2026-12-22T19:00:10+00:00"
+}

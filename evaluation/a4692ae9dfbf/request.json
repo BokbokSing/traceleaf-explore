@@ -1,0 +1,8 @@
+{
+  "id": "a4692ae9dfbf",
+  "question": "Which team sizes have similar patterns of mean disruption over time? For 1960 through 2009, compare each size across five complete decades. Each row gives a paper count n and the total sum_d. Weight papers equally within each cell. Use the five decade means in their original units and group sizes by similarity. Let me inspect exact means and counts and see why groups are close. Choose the comparison algorithm, interactive representation and library yourself. Check relevant available library names using the local export lookup. Explain limitations.",
+  "parent": null,
+  "created": "2026-12-24T10:08:25+00:00",
+  "limit_usd": 0.5,
+  "repaired_from": "3c50a843543d"
+}

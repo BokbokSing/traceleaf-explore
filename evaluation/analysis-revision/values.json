@@ -1,0 +1,88 @@
+{
+  "summary": "Computed median authors per work for 8 publication years with at least 5 works. Sample sizes are based on all joined works per year, and works without authorship rows were treated as 0 authors.",
+  "data": {
+    "series": [
+      {
+        "year": 2019,
+        "median_authors_per_work": 3.5,
+        "sample_size": 22
+      },
+      {
+        "year": 2020,
+        "median_authors_per_work": 3.0,
+        "sample_size": 52
+      },
+      {
+        "year": 2021,
+        "median_authors_per_work": 3.0,
+        "sample_size": 56
+      },
+      {
+        "year": 2022,
+        "median_authors_per_work": 3.0,
+        "sample_size": 37
+      },
+      {
+        "year": 2023,
+        "median_authors_per_work": 4.0,
+        "sample_size": 47
+      },
+      {
+        "year": 2024,
+        "median_authors_per_work": 3.0,
+        "sample_size": 52
+      },
+      {
+        "year": 2025,
+        "median_authors_per_work": 4.0,
+        "sample_size": 23
+      },
+      {
+        "year": 2026,
+        "median_authors_per_work": 3.5,
+        "sample_size": 8
+      }
+    ],
+    "x": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "y": [
+      3.5,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      3.0,
+      4.0,
+      3.5
+    ],
+    "hover_fields": [
+      "year",
+      "median_authors_per_work",
+      "sample_size"
+    ]
+  },
+  "checks": {
+    "works_rows_loaded": 300,
+    "authorship_rows_loaded": 1318,
+    "authorship_rows_after_dedup": 1318,
+    "author_duplicates_removed": 0,
+    "distinct_works_in_works": 300,
+    "distinct_works_in_authorship": 298,
+    "works_with_authorship_rows": 298,
+    "works_without_authorship_rows": 2,
+    "years_with_valid_works": 9,
+    "works_with_zero_authors_after_join": 2,
+    "years_retained": 8,
+    "min_sample_size_retained": 8,
+    "max_sample_size_retained": 56,
+    "median_sample_size_retained": 42.0
+  }
+}

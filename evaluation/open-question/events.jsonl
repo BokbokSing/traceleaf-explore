@@ -1,0 +1,6 @@
+{"at": "2026-12-24T08:39:43+00:00", "stage": "Data", "message": "Inspecting local CSV tables"}
+{"at": "2026-12-24T08:39:43+00:00", "stage": "Data", "message": "Source inventory ready", "rows": {"works.csv": 18}}
+{"at": "2026-12-24T08:39:43+00:00", "stage": "Data", "message": "Inspected available local libraries", "tool": "capabilities", "artifact": "capabilities.json"}
+{"at": "2026-12-24T08:39:43+00:00", "stage": "Planner", "message": "Model requested", "model": "gpt-5.4-mini", "call": 1}
+{"at": "2026-12-24T08:39:50+00:00", "stage": "Planner", "message": "OpenAI API connection, timeout or protocol error", "status": "provider_error"}
+{"at": "2026-12-24T08:39:50+00:00", "stage": "System", "message": "Stopped", "detail": "OpenAI API connection, timeout or protocol error"}

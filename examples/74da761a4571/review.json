@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The retained subgraph matches the requested numeric basis: 60 nodes, 418 directed internal edges, and 0 isolated nodes, with field and subfield values present for all retained papers.",
+  "repair": ""
+}

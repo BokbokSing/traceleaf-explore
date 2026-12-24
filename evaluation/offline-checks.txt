@@ -1,0 +1,13 @@
+examples/399fe2537f51 data matched, visible elements 47 sampled targets hit 9
+.examples/42f5db75cfcc data matched, visible elements 491 sampled targets hit 60
+.examples/74da761a4571 data matched, visible elements 491 sampled targets hit 60
+.examples/e47280579300 data matched, visible elements 74 sampled targets hit 37
+.evaluation/bb5db7e29d17 data matched, visible elements 100 sampled targets hit 50
+.examples/f262416f6712 data matched, visible elements 67 sampled targets hit 18
+.evaluation/hci/6bb9849c78f9 data matched, visible elements 66 sampled targets hit 13
+.evaluation/a4692ae9dfbf data matched, visible elements 137 sampled targets hit 50
+.Checked all 50 weighted means and counts, 10 nearest neighbors and caption repair
+.Checked 50 hover labels, displayed values, counts and clicks
+.............Local calculation, no model {'papers': 18, 'teams': [1, 4.0, 7], 'years': ['2018', '2026'], 'authorships': 78}
+..............
+36 passed in 46.94s

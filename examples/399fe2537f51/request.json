@@ -1,0 +1,6 @@
+{
+  "id": "399fe2537f51",
+  "question": "For each publication year with at least five works with known author counts, show median team size. Exclude missing teams. Include annual sample size and missing count on hover.",
+  "parent": null,
+  "created": "2026-12-22T18:48:59+00:00"
+}

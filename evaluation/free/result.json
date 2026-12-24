@@ -1,0 +1,33 @@
+{
+  "id": "2a882f4061fb",
+  "question": "In the local sample, do works of type 'review' have a higher median cited_by_count than works of type 'article', and what are the group sizes for each type when visualized in a bar chart with hover tooltips showing counts and medians?",
+  "parent": null,
+  "created": "2026-12-22T19:11:46+00:00",
+  "scope": "{\"notes\": [\"Do review papers have a higher median citation count than articles? Show a bar chart with group sizes on hover.\", \"Only compare those two types in this sample.\"], \"selected_results\": []}",
+  "invite": true,
+  "curation_usd": 0.00630675,
+  "title": "Review vs Article Citation Medians",
+  "method": "From works.csv, keep only rows where type is exactly 'review' or 'article'. Cast cited_by_count to integer and drop rows with missing or non-numeric cited_by_count or missing type. For each type, compute the sample size n and the median cited_by_count. Then compare the two medians to determine whether 'review' is higher than 'article'. Use only this local sample; do not join to other files. Integrity checks: verify both groups are present, confirm cited_by_count is numeric, and report n for each group alongside the medians.",
+  "view": "Use a simple bar chart with type on the x-axis and median cited_by_count on the y-axis. Encode one bar per group ('review', 'article'). Add hover tooltips that show the group label, count n, and median cited_by_count. This directly supports the comparison while keeping the size of each group visible. If desired, sort bars by median value descending so the higher-median type is easier to spot.",
+  "reused": false,
+  "data_id": "284d7bdc6e40",
+  "summary": "In this local sample, review works have a median cited_by_count of 130.0 versus 39.0 for articles, so reviews do have the higher median. The bar chart comparison uses n=15 reviews and n=261 articles; this is a sample-only result.",
+  "checks": {
+    "filtered_rows": 276,
+    "group_counts": {
+      "review": 15,
+      "article": 261
+    },
+    "group_medians": {
+      "review": 130.0,
+      "article": 39.0
+    },
+    "numeric_cited_by_count": true,
+    "both_groups_present": true,
+    "review_higher_than_article": true
+  },
+  "review": "The local sample supports the claim: reviews have a higher median cited_by_count than articles (130.0 vs 39.0), with group sizes n=15 reviews and n=261 articles.",
+  "estimated_usd": 0.0264008,
+  "model": "gpt-5.4-mini",
+  "finished": "2026-12-22T19:12:16+00:00"
+}

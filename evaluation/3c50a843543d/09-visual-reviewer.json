@@ -1,0 +1,4 @@
+{
+  "valid": true,
+  "finding": "The rendered heatmap is complete and readable: all five decades and team-size rows are visible, with matching line/heatmap encodings and a details panel for the selected row. No severe overlap, clipping, or missing marks is evident. Clustering appears consistent with the shown nearest-neighbor notes; small-count caveat is visible in the footer."
+}

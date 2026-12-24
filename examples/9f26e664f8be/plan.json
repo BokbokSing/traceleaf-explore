@@ -1,0 +1,6 @@
+{
+  "title": "2020–2023 Review vs Article Medians",
+  "reuse": false,
+  "method": "Use works.csv only. Filter to rows where type is exactly review or article, and year is numeric and between 2020 and 2023 inclusive. Convert cited_by_count to numeric; exclude non-numeric or missing cited_by_count from the median calculation and report the excluded count. For each type, compute the median cited_by_count and the sample size n after all filters. Keep the comparison within this filtered sample only; do not generalize beyond it. Verify both groups are present after filtering. If year is stored as text, parse to integer first. Output fields needed for plotting: type, median_cited_by_count, n, and an ordering field to place review and article consistently.",
+  "view": "Use two distinct horizontal bars, one for review and one for article, with bar length encoding median cited_by_count. Add numeric labels at the end of each bar showing the median. Include sample size n in hover tooltips for each bar, along with type and median cited_by_count. A horizontal bar chart is appropriate for a direct two-group comparison and keeps labels readable; hover satisfies the sample-size requirement without clutter. Sort bars in a fixed order such as review then article, or by median if preferred, but keep the two groups clearly separated."
+}

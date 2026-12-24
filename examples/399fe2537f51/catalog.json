@@ -1,0 +1,107 @@
+{
+  "files": {
+    "authorship.csv": {
+      "rows": 1318,
+      "columns": [
+        "work_id",
+        "author_id",
+        "author_name"
+      ],
+      "examples": [
+        {
+          "work_id": "W2793071066",
+          "author_id": "A5053938061",
+          "author_name": "Santo Fortunato"
+        },
+        {
+          "work_id": "W2793071066",
+          "author_id": "A5075976880",
+          "author_name": "Carl T. Bergstrom"
+        }
+      ],
+      "sha256": "1c81c9ae3eed5ebf991aab8cd98ee22afaab15fdb0502345554d680ff292803d"
+    },
+    "citations.csv": {
+      "rows": 864,
+      "columns": [
+        "citing_id",
+        "cited_id"
+      ],
+      "examples": [
+        {
+          "citing_id": "W2936399355",
+          "cited_id": "W2793071066"
+        },
+        {
+          "citing_id": "W2944357344",
+          "cited_id": "W4245628708"
+        }
+      ],
+      "sha256": "d49cb87e59734a3993f58f41546d7d31b08fb138a5c517182b34c461d80f41b5"
+    },
+    "works.csv": {
+      "rows": 300,
+      "columns": [
+        "work_id",
+        "title",
+        "year",
+        "type",
+        "cited_by_count",
+        "team_size",
+        "field",
+        "subfield",
+        "topic",
+        "doi"
+      ],
+      "examples": [
+        {
+          "work_id": "W2793071066",
+          "title": "Science of science",
+          "year": "2018",
+          "type": "review",
+          "cited_by_count": "2090",
+          "team_size": "14",
+          "field": "Social Sciences",
+          "subfield": "Library and Information Sciences",
+          "topic": "scientometrics and bibliometrics research",
+          "doi": "https://doi.org/10.1126/science.aao0185"
+        },
+        {
+          "work_id": "W4313545395",
+          "title": "Papers and patents are becoming less disruptive over time",
+          "year": "2023",
+          "type": "article",
+          "cited_by_count": "1427",
+          "team_size": "3",
+          "field": "Social Sciences",
+          "subfield": "Library and Information Sciences",
+          "topic": "scientometrics and bibliometrics research",
+          "doi": "https://doi.org/10.1038/s41586-022-05543-x"
+        }
+      ],
+      "sha256": "a0e4a61ebc00a2bf23c32bc0a39ff1dcafafa05ae86a351b089e20c82034c2b9"
+    }
+  },
+  "source": {
+    "source": "https://api.openalex.org/works",
+    "params": {
+      "filter": "cites:W2913773162",
+      "sort": "cited_by_count:desc",
+      "per_page": 100,
+      "select": "id,doi,display_name,publication_year,cited_by_count,primary_topic,referenced_works,authorships,type"
+    },
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "retrieved": "2026-12-22T18:39:54.559171+00:00",
+    "works": 300,
+    "internal_citations": 864,
+    "authorships": 1318,
+    "population": "High-citation works citing Wu et al. (2019). Not a representative sample. Seed excluded.",
+    "edges": "Unique directed references between retained works only. Includes isolated works in works.csv.",
+    "team_size": "Count of distinct author IDs in returned authorships. Missing for works with no author IDs. Truncation and missing IDs can undercount.",
+    "license": "OpenAlex metadata, CC0. https://openalex.org/"
+  }
+}

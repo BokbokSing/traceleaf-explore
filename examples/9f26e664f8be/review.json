@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The recalculation is numerically consistent with the requested 2020–2023 filter applied to both groups: review median cited_by_count = 130 (n=7) and article median = 41 (n=173), so reviews have the higher median within this filtered sample.",
+  "repair": ""
+}

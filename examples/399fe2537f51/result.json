@@ -1,0 +1,29 @@
+{
+  "id": "399fe2537f51",
+  "question": "For each publication year with at least five works with known author counts, show median team size. Exclude missing teams. Include annual sample size and missing count on hover.",
+  "parent": null,
+  "created": "2026-12-22T18:48:59+00:00",
+  "title": "Median Team Size by Year",
+  "method": "Use works.csv only. For each publication year, keep works with a non-missing numeric team_size; exclude rows where team_size is blank/null. Compute: (1) median team_size by year, (2) sample_size = number of works with known team_size in that year, and (3) missing_count = total works in that year minus sample_size. Filter to years with sample_size >= 5. Use team_size as a count of authors per work and year as integer publication year. Add integrity checks: confirm team_size parses as numeric; report years with zero/low coverage only through exclusion; do not use authorship.csv unless recomputing team size is necessary, and never mix inferred counts with recorded team_size.",
+  "view": "Use a line chart or dot-and-line plot with publication year on the x-axis and median team size on the y-axis. Show one mark per year that meets the sample threshold, connected by a line for trend. On hover, display year, median team size, sample_size, and missing_count. This encoding is compact and directly supports year-to-year comparison while exposing coverage in the tooltip. If desired, add a faint secondary bar or tick to indicate sample size, but keep the median as the primary visual variable.",
+  "reused": false,
+  "data_id": "3a3b745d55b6",
+  "summary": "Computed median team size for 8 publication years with at least five works having known team sizes. The dataset has 300 works total; 298 rows had numeric team_size and 2 were missing or non-numeric.",
+  "checks": {
+    "total_rows": 300,
+    "valid_year_rows": 300,
+    "valid_team_rows": 298,
+    "invalid_team_rows": 2,
+    "years_with_known_team_size": 9,
+    "years_kept": 8,
+    "years_excluded_low_sample": 1,
+    "min_sample_size_kept": 8,
+    "max_sample_size_kept": 56,
+    "min_year_kept": 2019,
+    "max_year_kept": 2026
+  },
+  "review": "The computed yearly medians are internally consistent with the stated rule: they use only works with numeric team_size, filter to years with sample_size >= 5, and provide sample_size plus missing_count for hover context.",
+  "estimated_usd": 0.0228922,
+  "model": "gpt-5.4-mini",
+  "finished": "2026-12-22T18:49:30+00:00"
+}

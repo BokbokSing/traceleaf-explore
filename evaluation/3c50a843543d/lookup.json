@@ -1,0 +1,42 @@
+{
+  "Plot.rect": [
+    "Plot.Rect",
+    "Plot.rect",
+    "Plot.rectX",
+    "Plot.rectY"
+  ],
+  "Plot.line": [
+    "Plot.Line",
+    "Plot.line",
+    "Plot.lineX",
+    "Plot.lineY",
+    "Plot.linearRegressionX",
+    "Plot.linearRegressionY"
+  ],
+  "Plot.text": [
+    "Plot.Text",
+    "Plot.text",
+    "Plot.textX",
+    "Plot.textY"
+  ],
+  "d3.hierarchy": [
+    "d3.hierarchy"
+  ],
+  "d3.cluster": [
+    "d3.cluster"
+  ],
+  "d3.scaleSequential": [
+    "d3.scaleSequential",
+    "d3.scaleSequentialLog",
+    "d3.scaleSequentialPow",
+    "d3.scaleSequentialSqrt",
+    "d3.scaleSequentialSymlog",
+    "d3.scaleSequentialQuantile"
+  ],
+  "d3.interpolateViridis": [
+    "d3.interpolateViridis"
+  ],
+  "d3.sort": [
+    "d3.sort"
+  ]
+}

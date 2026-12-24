@@ -1,0 +1,107 @@
+{
+  "id": "3c50a843543d",
+  "question": "Which team sizes have similar patterns of mean disruption over time? For 1960 through 2009, compare each size across five complete decades. Each row gives a paper count n and the total sum_d. Weight papers equally within each cell. Use the five decade means in their original units and group sizes by similarity. Let me inspect exact means and counts and see why groups are close. Choose the comparison algorithm, interactive representation and library yourself. Check relevant available library names using the local export lookup. Explain limitations.",
+  "parent": null,
+  "created": "2026-12-24T10:03:18+00:00",
+  "limit_usd": 0.5,
+  "dataset_label": "Local CSV",
+  "title": "Team-size disruption clustering",
+  "method": "From sensitivity.csv, filter pub_year to 1960-2009 inclusive and bucket into five complete decades: 1960s, 1970s, 1980s, 1990s, 2000s. For each team_size × decade cell, compute paper_count = sum(n) and disruption_mean = sum(sum_d) / sum(n), which weights papers equally within the cell. Keep only team sizes that have all five decades present; flag any missing decade as incomplete and exclude from similarity clustering unless explicitly shown as a gap. Build a comparison matrix with rows=team_size and columns=decade, storing exact paper_count and disruption_mean in original units. For similarity, compute pairwise distances between team sizes on the 5D disruption_mean vectors using Euclidean distance on the raw decade means; order rows by Ward hierarchical clustering on that distance matrix so similar temporal profiles sit together. Also compute a secondary ranking by average absolute difference across adjacent decades to help explain why groups are close. Integrity checks: verify every decade count is positive, no decade labels fall outside the requested range, and the weighted mean is not computed from averaged row means. Report the exact per-decade means and counts in a side table or tooltip for inspection.",
+  "view": "Use a 900×540 interactive heatmap with clustered rows and decade columns, plus a thin sparkline overlay or adjacent mini-line per row. Encode disruption_mean by color in the heatmap; show team_size on the y-axis and decade on the x-axis. Add hover tooltips for each cell with exact disruption_mean, paper_count n, and the underlying sum_d. Sort rows by Ward cluster order and visually bracket clusters with subtle separators or color bands. Enable interaction: hover to inspect exact values, click a row to pin it and reveal the full five-decade numeric profile, and optionally toggle between raw-means distance clustering and simple chronological sorting. This layout is concise, preserves original units, and makes cross-decade shape similarity and count support visible at the same time. Limitation: the clustering reflects the chosen distance metric on five decade means, so near-ties and small-count cells can shift group boundaries; the view should expose counts so the user can judge stability.",
+  "reused": false,
+  "data_id": "5ef1f8433dd0",
+  "summary": "10 team sizes have complete 1960s-2000s profiles, and the largest within-scope cell set has 2508831 papers. Similarity is based on raw decade means only, so small-count cells and near ties can shift cluster boundaries.",
+  "checks": {
+    "rows_in_source": 610,
+    "rows_in_scope": 500,
+    "rows_with_missing_key_fields": 0,
+    "team_sizes_in_scope": 10,
+    "complete_team_sizes": 10,
+    "incomplete_team_sizes": 0,
+    "all_means_finite": true,
+    "all_paper_counts_positive": true,
+    "max_abs_reconstruction_error": 0.0,
+    "team_sizes_with_all_5_decades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "ordered_complete_team_sizes": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "cluster_group_count": 4,
+    "nearest_neighbors": [
+      {
+        "team_size": 3,
+        "nearest_team_size": 4,
+        "euclidean_distance": 0.0016923999621536495
+      },
+      {
+        "team_size": 4,
+        "nearest_team_size": 3,
+        "euclidean_distance": 0.0016923999621536495
+      },
+      {
+        "team_size": 6,
+        "nearest_team_size": 7,
+        "euclidean_distance": 0.0017909493119701132
+      },
+      {
+        "team_size": 7,
+        "nearest_team_size": 6,
+        "euclidean_distance": 0.0017909493119701132
+      },
+      {
+        "team_size": 5,
+        "nearest_team_size": 6,
+        "euclidean_distance": 0.0022462298666816568
+      },
+      {
+        "team_size": 2,
+        "nearest_team_size": 3,
+        "euclidean_distance": 0.0028859086072832597
+      },
+      {
+        "team_size": 10,
+        "nearest_team_size": 7,
+        "euclidean_distance": 0.00289618603869612
+      },
+      {
+        "team_size": 9,
+        "nearest_team_size": 10,
+        "euclidean_distance": 0.0031868222189995756
+      },
+      {
+        "team_size": 8,
+        "nearest_team_size": 5,
+        "euclidean_distance": 0.0056330314532511356
+      },
+      {
+        "team_size": 1,
+        "nearest_team_size": 2,
+        "euclidean_distance": 0.02043019498861418
+      }
+    ],
+    "missing_cells_in_complete_sizes": []
+  },
+  "review": "The computed 1960s–2000s means are weighted correctly as sum(sum_d)/sum(n), and the checks show all 10 team sizes have complete five-decade coverage with positive counts and zero reconstruction error.",
+  "estimated_usd": 0.121785,
+  "model": "gpt-5.4-mini",
+  "finished": "2026-12-24T10:05:28+00:00"
+}

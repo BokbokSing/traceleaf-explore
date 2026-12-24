@@ -1,0 +1,31 @@
+{
+  "id": "42f5db75cfcc",
+  "question": "Keep these exact values and the force-directed layout. Fix the clipped key using abbreviated field names in a right column with plenty of space and no border. Keep the graph large. Show just the title, year, field and counts of incoming and outgoing links in a short tooltip. Keep node dragging and neighbor highlighting.",
+  "parent": "18cd37d8eaaa",
+  "created": "2026-12-22T19:00:10+00:00",
+  "title": "Top-60 Internal Citation Network",
+  "method": "Keep the same induced 60-node citation subgraph and the exact node/edge values already selected from works.csv and citations.csv: 60 retained works, 418 directed internal citations, edge direction citing_id -> cited_id, and 0 isolated nodes. Do not change the selection, counts, or layout basis. Preserve node attributes for each retained work: id, title, year, field, subfield, in_degree, out_degree, total_degree, plus neighbor lists derived from the induced edges. Integrity checks: verify all edge endpoints remain within the 60 retained work_ids, confirm the induced edge count is 418, confirm no isolated nodes, and keep deterministic ordering by total_degree descending with work_id tie-breaks already used. For hover content, limit the tooltip to title, year, field, in_degree, and out_degree only; omit subfield and other metadata from the tooltip. Keep field and subfield available in the data model for comparisons, but do not foreground them in the main hover.",
+  "view": "Use the same force-directed node-link diagram on a large canvas, keeping node dragging enabled and neighbor highlighting on hover/click. Preserve directed arrows with low-opacity links and field-based node coloring. Fix the clipped legend/key by moving it into a right-side column with plenty of horizontal space, no border, and abbreviated field names so labels fit cleanly; let the plot area keep most of the width. Use abbreviated field labels only in this right column legend/key, while the main graph remains large and uncluttered. For hover, show a short tooltip with just title, year, field, incoming count, and outgoing count. Keep neighbor highlighting to emphasize adjacent nodes and incident links when hovering or selecting a node.",
+  "reused": true,
+  "data_id": "ac130e89520c",
+  "summary": "Selected the top 60 works by internal total degree and retained 418 directed citations among them. Field and subfield metadata are preserved for all retained nodes; 0 nodes are isolated in the induced subgraph.",
+  "checks": {
+    "works_rows": 300,
+    "citations_rows_input": 864,
+    "internal_citations_retained": 864,
+    "top60_nodes": 60,
+    "induced_edges": 418,
+    "all_nodes_in_works": true,
+    "edge_endpoints_valid": true,
+    "unique_node_ids": 60,
+    "unique_edge_pairs": 418,
+    "missing_title_count": 0,
+    "isolated_node_count": 0,
+    "max_total_degree": 69,
+    "min_total_degree_in_top60": 10
+  },
+  "review": "The computed network is numerically consistent with the request: 60 retained nodes, 418 induced directed edges, 0 isolated nodes, and all edge endpoints remain within the selected works set.",
+  "estimated_usd": 0.0409695,
+  "model": "gpt-5.4-mini",
+  "finished": "2026-12-22T19:00:44+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "visible": 66,
+  "marks": 68,
+  "text": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "Team size (authors)",
+    "Subject categories",
+    "Ex…",
+    "Ch…"
+  ],
+  "outside": [],
+  "overlaps": [],
+  "covered": [],
+  "event_targets": 18,
+  "hit": 13,
+  "invalid": false,
+  "controls": 1,
+  "scroll_height": 558,
+  "scroll_width": 900
+}

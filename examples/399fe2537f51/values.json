@@ -1,0 +1,66 @@
+{
+  "summary": "Computed median team size for 8 publication years with at least five works having known team sizes. The dataset has 300 works total; 298 rows had numeric team_size and 2 were missing or non-numeric.",
+  "data": [
+    {
+      "year": 2019,
+      "median_team_size": 3.5,
+      "sample_size": 22,
+      "missing_count": 0
+    },
+    {
+      "year": 2020,
+      "median_team_size": 3.0,
+      "sample_size": 51,
+      "missing_count": 1
+    },
+    {
+      "year": 2021,
+      "median_team_size": 3.0,
+      "sample_size": 56,
+      "missing_count": 0
+    },
+    {
+      "year": 2022,
+      "median_team_size": 3.0,
+      "sample_size": 37,
+      "missing_count": 0
+    },
+    {
+      "year": 2023,
+      "median_team_size": 4.0,
+      "sample_size": 47,
+      "missing_count": 0
+    },
+    {
+      "year": 2024,
+      "median_team_size": 3.0,
+      "sample_size": 51,
+      "missing_count": 1
+    },
+    {
+      "year": 2025,
+      "median_team_size": 4.0,
+      "sample_size": 23,
+      "missing_count": 0
+    },
+    {
+      "year": 2026,
+      "median_team_size": 3.5,
+      "sample_size": 8,
+      "missing_count": 0
+    }
+  ],
+  "checks": {
+    "total_rows": 300,
+    "valid_year_rows": 300,
+    "valid_team_rows": 298,
+    "invalid_team_rows": 2,
+    "years_with_known_team_size": 9,
+    "years_kept": 8,
+    "years_excluded_low_sample": 1,
+    "min_sample_size_kept": 8,
+    "max_sample_size_kept": 56,
+    "min_year_kept": 2019,
+    "max_year_kept": 2026
+  }
+}

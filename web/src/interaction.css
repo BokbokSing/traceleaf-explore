@@ -1,0 +1,740 @@
+.heroDesk h1 {
+  max-width: 64%;
+  font-size: clamp(32px, 3vw, 54px);
+  margin: 0 0 24px;
+}
+.heroDesk .homeAsk button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-content: center;
+  border-radius: 7px;
+}
+.heroDesk .homeAsk button.attachFile {
+  color: var(--ink);
+  background: none;
+}
+.heroDesk .homeAsk button.attachFile:hover {
+  background: var(--soft);
+}
+.heroDesk .homeAsk button:not(:disabled):not(.attachFile) {
+  background: var(--yellow);
+  color: #101010;
+}
+.homeAsk input {
+  font: inherit;
+}
+.homeTop .newCanvas button {
+  white-space: nowrap;
+}
+@media (max-width: 940px) {
+  .heroDesk h1 {
+    max-width: none;
+  }
+  .heroDesk > svg {
+    opacity: 0.09;
+  }
+  .heroDesk .homeAsk {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .heroDesk > svg {
+    display: none;
+  }
+  .homeTop .newCanvas input {
+    width: 100px;
+  }
+  .homeTop .newCanvas {
+    max-width: 100%;
+  }
+}
+.sourceBrowser {
+  width: min(960px, 94vw);
+  height: min(720px, 89vh);
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.sourceBrowser.dragging:after {
+  position: absolute;
+  inset: 6px;
+  content: "Drop tables to preview";
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  opacity: 0.95;
+  border: dashed 2px var(--ink);
+  pointer-events: none;
+  font: 24px var(--serif);
+}
+.sourceBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.sourceBar :is(h2, h3) {
+  font-size: 17px;
+  margin: 0;
+}
+.sourceBar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+  min-height: 32px;
+}
+.sourceBar .solid {
+  padding: 8px 15px;
+  border-radius: 6px;
+}
+.sourceFoot {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+}
+.sourceFoot details {
+  font-size: 12px;
+  color: var(--grey);
+  max-width: 48%;
+}
+.sourceBody {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.sourceBody nav {
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 0 12px 18px;
+}
+.sourceBody nav small {
+  display: block;
+  margin: 24px 10px 8px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.sourceBody nav button {
+  width: 100%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 11px;
+  text-align: left;
+  justify-content: flex-start;
+  border-radius: 6px;
+}
+.sourceBody nav button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sourceBody nav button[aria-pressed="true"] {
+  background: var(--soft);
+  font-weight: 550;
+}
+.sourceBody nav button i {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 50%;
+  min-width: 16px;
+  height: 16px;
+  background: var(--yellow);
+  color: black;
+}
+.sourceBody nav button i svg {
+  width: 12px;
+}
+.sourcePreview {
+  padding: 22px 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.sourcePreview h3 {
+  font: 600 23px/1.25 var(--serif);
+  margin: 0 0 18px;
+}
+.sourcePreview :is(summary, p) {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sourceBrowser summary {
+  cursor: pointer;
+}
+.sourcePreview details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.sourcePreview .browse {
+  margin-bottom: 22px;
+}
+.sourcePreview .browse .localSummary,
+.sourcePreview p {
+  color: var(--grey);
+}
+.sourcePreview .browse table {
+  font-size: 12px;
+}
+.sourceTable {
+  overflow: auto;
+}
+.sourceTable th,
+.sourceTable td {
+  padding: 10px 16px 10px 2px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.sourceTable th small {
+  display: block;
+  font-weight: 400;
+  color: var(--grey);
+}
+.sourceFile {
+  padding-top: 10px;
+  font-size: 13px;
+}
+.sourcePreview [role="alert"] {
+  color: #9c3333;
+}
+@media (max-width: 720px) {
+  .sourceBody {
+    display: flex;
+    flex-direction: column;
+  }
+  .sourceBody nav {
+    display: flex;
+    overflow: auto;
+    flex: none;
+    border-bottom: 1px solid var(--line);
+    padding: 6px;
+  }
+  .sourceBody nav small {
+    display: none;
+  }
+  .sourceBody nav button {
+    max-width: 200px;
+    flex: none;
+    width: auto;
+  }
+  .sourcePreview {
+    padding: 16px;
+  }
+  .sourceBar {
+    padding: 10px;
+  }
+  .sourceFoot > details {
+    max-width: 35%;
+  }
+  .sourcePreview .browse form {
+    flex-wrap: wrap;
+  }
+}
+
+.inspect .scroll {
+  padding: 12px 22px 24px;
+  overflow-wrap: anywhere;
+}
+.inspect .runTop {
+  display: flex;
+  justify-content: space-between;
+  color: var(--grey);
+  font-size: 13px;
+}
+.inspect .runClock {
+  font-variant-numeric: tabular-nums;
+}
+.inspect .scroll h3 {
+  font: 500 20px/1.38 var(--serif);
+  margin: 7px 0 16px;
+}
+.followStatus,
+.inspect .datasetLine {
+  font-size: 12px;
+  color: var(--grey);
+  margin: 0 0 16px;
+}
+.inspect p.finding {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.inspect .fold {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 13px;
+}
+.inspect summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.inspect :is(.artifact, .fileJump) {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 12px;
+  color: var(--ink);
+  padding: 7px 4px;
+  overflow-wrap: anywhere;
+}
+.inspect :is(.artifact, .fileJump) svg {
+  flex: none;
+  width: 14px;
+}
+.inspect .fold.metadata {
+  margin-top: 12px;
+  color: var(--grey);
+  font-size: 12px;
+}
+.metadata dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+.metadata dd {
+  margin: 0;
+}
+.inspect ol.stepsList {
+  list-style: none;
+  padding: 0;
+  border: none;
+  margin: 14px 0;
+}
+.inspect .stepsList li {
+  position: relative;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.inspect .stepsList li:before {
+  display: none;
+}
+.stepsList li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 25px;
+  bottom: -7px;
+  width: 1px;
+  background: var(--line);
+}
+.stepsList summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 20px;
+  padding: 9px 0;
+}
+.stepsList summary::-webkit-details-marker {
+  display: none;
+}
+.stepsList summary > svg {
+  width: 14px;
+  margin-left: auto;
+  color: var(--grey);
+  flex: none;
+}
+.stepsList details[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.stepsList summary small {
+  display: block;
+  line-height: 1.5;
+  color: var(--grey);
+  font-size: 12px;
+  font-weight: 400;
+}
+.stageMark {
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.stageMark svg {
+  width: 12px;
+  height: 12px;
+}
+.stepLive .stageMark {
+  background: var(--yellow);
+}
+.stageMark span {
+  width: 6px;
+  height: 6px;
+  background: #111;
+  border-radius: 50%;
+}
+.stepFailed .stageMark {
+  color: #b53628;
+}
+.eventEntry {
+  padding: 4px 8px 10px 29px;
+  line-height: 1.5;
+  color: var(--grey);
+  font-size: 12px;
+}
+.eventEntry .steptop {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.eventEntry :is(time, code, small) {
+  font-size: 11px;
+}
+.inspect .error button {
+  display: flex;
+  margin-top: 6px;
+}
+
+.floating .wireTools,
+.floating .wireEditor {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  z-index: 12;
+  max-width: 98%;
+}
+.floating .wireEditor {
+  width: 180px;
+  background: var(--paper);
+  text-align: center;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  transform: translate(-50%, -65%);
+  padding: 7px;
+}
+.wireRow,
+.wireMenu,
+.pathActions,
+.annotateBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  gap: 3px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 13px #0001;
+  border-radius: 9px;
+  color: var(--ink);
+}
+.wireRow {
+  max-width: 100%;
+  overflow: auto;
+  justify-content: flex-start;
+}
+.wireTools button,
+.pathActions button,
+.annotateBar button {
+  height: 30px;
+  min-width: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.wireTools button svg[viewBox="0 0 30 18"] {
+  width: 28px;
+  height: 18px;
+}
+.wireTools button:is(:hover, [aria-expanded="true"]),
+.annotateBar button:hover,
+.pathActions button:hover {
+  background: var(--soft);
+}
+.wireTools button[aria-pressed="true"] {
+  background: var(--yellow);
+  color: #111;
+}
+.wireTools input[type="color"] {
+  width: 24px;
+  height: 25px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.wireTools .wireMenu {
+  margin: 4px auto 0;
+  max-width: 100%;
+  width: max-content;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.wireMenu.semantics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-height: 150px;
+  overflow: auto;
+}
+.wireMenu label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wireMenu input[type="number"] {
+  width: 50px;
+}
+.wireMenu input[type="range"] {
+  width: 88px;
+}
+
+.scene .vectorLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  overflow: hidden;
+  touch-action: none;
+}
+.scene.inking .vectorLayer :is(.penAnchor, .penControl) {
+  cursor: move !important;
+}
+.scene.inking .vectorLayer .addAnchor {
+  cursor: copy !important;
+}
+.alignGuide {
+  stroke: #7487ac;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.world article.stroke path {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.world article.stroke:is(.chosen, :hover) {
+  outline: 0;
+}
+.pathActions,
+.annotateBar {
+  transform: translateX(-50%);
+  left: 50%;
+  top: 12px;
+  z-index: 15;
+  white-space: nowrap;
+  max-width: 98%;
+}
+.marking .pathActions {
+  top: auto;
+  bottom: 66px;
+}
+.annotateBar > span {
+  font-size: 12px;
+  margin: 0 8px 0 5px;
+}
+.annotateBar > span:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #aaa944;
+  margin-right: 6px;
+  background: var(--yellow);
+}
+.annotateBar button.saveShot {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 11px;
+}
+.world .shotLayer {
+  position: absolute;
+  overflow: hidden;
+  background: white;
+  outline: 2px solid var(--ink);
+  z-index: 10;
+  box-shadow: 0 0 0 140000px rgb(34 36 30 / 0.09);
+}
+.shotLayer > img,
+.shotLayer > svg,
+.world article.snapshot .mediaView,
+.world article.snapshot .media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.world article.snapshot {
+  border: none;
+  outline: 1px solid var(--line);
+  border-radius: 1px;
+}
+.world article.snapshot .media {
+  object-fit: fill;
+}
+.scene.annotating .world > :not(.shotLayer),
+.scene.annotating .world > :not(.shotLayer) * {
+  pointer-events: none !important;
+}
+.floating.marking .ask,
+.floating.marking
+  .bar
+  > :not(.icon[title*="Pen"]):not(.icon[title^="Pencil"]):not(
+    .icon[title="Fineliner"]
+  ):not(.icon[title^="Write"]):not(.icon[title="Highlighter"]) {
+  display: none;
+}
+.floating.marking .bar {
+  max-width: 100%;
+}
+.world article.stroke {
+  overflow: visible;
+}
+
+.scene {
+  isolation: isolate;
+}
+.sourcePreview .records {
+  overflow: auto;
+  overflow-wrap: normal;
+}
+.sourcePreview .records table {
+  min-width: 540px;
+}
+.sourcePreview .records th,
+.sourcePreview .records td:nth-child(3),
+.sourcePreview .records td:nth-child(4) {
+  white-space: nowrap;
+}
+.sourcePreview .records td:nth-child(2) {
+  overflow-wrap: anywhere;
+  width: 54%;
+}
+.sourcePreview .records td:last-child {
+  min-width: 115px;
+}
+.sourcePreview .browse form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sourcePreview .browse form input {
+  min-width: 110px;
+  flex: 1;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.sourcePreview .browse button {
+  white-space: nowrap;
+}
+.sourcePreview .browse form button {
+  padding: 8px 10px;
+}
+
+.inspect .scroll .questionShort {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.inspect .expandQuestion {
+  color: var(--grey);
+  font-size: 12px;
+  padding: 1px 0;
+  margin: 0 0 10px;
+}
+.inspect .expandQuestion[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.inspect .stepsList summary span:not(.stageMark) {
+  color: var(--ink);
+}
+.inspect .scroll h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.scene.annotating .world > .snapshotText {
+  position: absolute;
+  z-index: 11;
+  pointer-events: auto !important;
+  color: #111;
+  background: #fff;
+  border: 1px solid #aaa;
+  padding: 4px;
+  font: 17px Arial;
+  cursor: text;
+}
+.scene.annotating .shotLayer svg {
+  pointer-events: none;
+}
+main:has(.scene.annotating) header button:not([title="Undo"], [title="Redo"]),
+main:has(.scene.annotating) .shelf {
+  pointer-events: none;
+}
+
+.trialAllowance {
+  display: block;
+  margin: 9px 0 15px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+.railNote .trialAllowance {
+  margin: 4px 0 0;
+}
+.trialDialog,
+.trialConnection {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 40px #0001;
+  max-width: min(440px, 92vw);
+  overflow-wrap: anywhere;
+}
+.trialDialog {
+  padding: 22px 24px;
+}
+.trialDialog::backdrop {
+  background: #13292044;
+}
+.trialDialog > strong {
+  font-size: 17px;
+}
+.trialDialog > div,
+.trialConnection {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.trialConnection {
+  position: fixed;
+  z-index: 300;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+}
+.trialConnection button {
+  text-decoration: underline;
+}
+.plan .trialExplore {
+  margin-left: 12px;
+  gap: 4px;
+}

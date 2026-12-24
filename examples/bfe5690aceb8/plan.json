@@ -1,0 +1,6 @@
+{
+  "title": "Review vs Article Citations",
+  "reuse": false,
+  "method": "Use works.csv only. Filter rows to type in {\"review\", \"article\"}. For each group, compute: (1) median of cited_by_count, using numeric conversion; (2) group size n; optionally also compute IQR or min/max for checking, but do not show unless needed. Verify there are no missing or non-numeric cited_by_count values in the filtered set; if any are missing, exclude them from the median and report the count excluded in notes. Compare the two medians directly to answer whether reviews have a higher median citation count than articles within this sample only. Do not generalize beyond the sample.",
+  "view": "Use a two-bar chart with x = work type (review, article) and y = median cited_by_count. Encode the median as bar height and add a hover tooltip showing: type, median cited_by_count, and group size n. Sort bars by median descending or keep the requested comparison order. A bar chart is appropriate because the task is a group comparison of a single summary statistic, and hover reveals sample sizes without cluttering the plot."
+}

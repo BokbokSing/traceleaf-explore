@@ -1,0 +1,31 @@
+{
+  "id": "18cd37d8eaaa",
+  "question": "Among the 60 works with the highest total degree in the internal citation network, show the directed citations between them. Use a force layout. Color by field, let me drag nodes, and reveal a paper's title and neighbors on hover. Keep the field and subfield for later comparisons.",
+  "parent": null,
+  "created": "2026-12-22T18:52:12+00:00",
+  "title": "Top-60 Internal Citation Network",
+  "method": "Build the internal directed citation network from citations.csv using only works present in works.csv. Compute each work's total degree within this internal network as in-degree + out-degree, counting only edges where both citing_id and cited_id exist in works.csv. Rank works by total degree descending and retain the top 60 works; if ties occur at the cutoff, break ties deterministically by work_id. Induce the subgraph on these 60 works and keep only directed edges between retained nodes. Join node attributes from works.csv for title, year, field, and subfield; keep field and subfield as persistent node metadata for later comparisons. Integrity checks: confirm every retained node has a work_id in works.csv, verify edge direction uses citing_id -> cited_id, and report node/edge counts plus isolated nodes if any. If a retained work has missing field/subfield, keep null rather than imputing.",
+  "view": "Use a force-directed node-link diagram of the induced 60-node directed subgraph. Map node color to field; optionally use shape or outline to preserve subfield for later comparison, but do not overload the main encoding. Draw directed edges with subtle arrows and low opacity to reduce clutter. Enable drag-and-drop on nodes to stabilize exploration. On hover, reveal the paper title and its immediate neighbors, including incoming and outgoing linked titles, plus basic metadata such as year, field, and subfield. Add a concise legend for fields and support filtering/highlighting by field or subfield if space allows. A force layout suits this sparse directed network and makes cross-field citation structure and local neighborhoods easy to inspect interactively.",
+  "reused": false,
+  "data_id": "ac130e89520c",
+  "summary": "Selected the top 60 works by internal total degree and retained 418 directed citations among them. Field and subfield metadata are preserved for all retained nodes; 0 nodes are isolated in the induced subgraph.",
+  "checks": {
+    "works_rows": 300,
+    "citations_rows_input": 864,
+    "internal_citations_retained": 864,
+    "top60_nodes": 60,
+    "induced_edges": 418,
+    "all_nodes_in_works": true,
+    "edge_endpoints_valid": true,
+    "unique_node_ids": 60,
+    "unique_edge_pairs": 418,
+    "missing_title_count": 0,
+    "isolated_node_count": 0,
+    "max_total_degree": 69,
+    "min_total_degree_in_top60": 10
+  },
+  "review": "The computed network is numerically consistent with the task: 60 retained nodes, 418 induced directed citations among them, all nodes/edges verified against works.csv, and zero isolated nodes, so the data supports a force-directed internal citation view with field/subfield metadata preserved.",
+  "estimated_usd": 0.0461288,
+  "model": "gpt-5.4-mini",
+  "finished": "2026-12-22T18:53:12+00:00"
+}

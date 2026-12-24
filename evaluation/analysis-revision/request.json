@@ -1,0 +1,6 @@
+{
+  "id": "640fc5985b8d",
+  "question": "For each publication year with at least 5 works, show the median number of authors per work. Show the annual sample size on hover.",
+  "parent": null,
+  "created": "2026-12-22T18:43:55+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "visible": 100,
+  "marks": 100,
+  "text": [
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "Decade"
+  ],
+  "outside": [],
+  "invalid": false,
+  "controls": 0,
+  "scroll_height": 558,
+  "scroll_width": 900
+}

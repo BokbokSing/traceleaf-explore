@@ -1,0 +1,4 @@
+* text=auto eol=lf
+sample/*.csv -text whitespace=cr-at-eol
+*.png binary
+*.pdf binary

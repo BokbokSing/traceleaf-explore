@@ -1,0 +1,3 @@
+{
+  "message": "Use offline DOM operations only, with no dynamic code, imports, storage or browser navigation."
+}

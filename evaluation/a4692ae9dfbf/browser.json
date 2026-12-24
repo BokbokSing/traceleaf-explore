@@ -1,0 +1,32 @@
+{
+  "visible": 137,
+  "marks": 137,
+  "text": [
+    "Decade means by team size",
+    "Cell color = sum(sum_d) / sum(n); rows are order",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s",
+    "Size 1",
+    "Size 2",
+    "Size 3",
+    "Size 4",
+    "Size 8",
+    "Size 5",
+    "Size 6",
+    "Size 7",
+    "Size 9"
+  ],
+  "outside": [],
+  "overlaps": [],
+  "covered": [],
+  "crossing": [],
+  "event_targets": 50,
+  "hit": 50,
+  "invalid": false,
+  "controls": 0,
+  "scroll_height": 540,
+  "scroll_width": 900
+}

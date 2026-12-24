@@ -1,0 +1,9 @@
+{
+  "id": "2a882f4061fb",
+  "question": "In the local sample, do works of type 'review' have a higher median cited_by_count than works of type 'article', and what are the group sizes for each type when visualized in a bar chart with hover tooltips showing counts and medians?",
+  "parent": null,
+  "created": "2026-12-22T19:11:46+00:00",
+  "scope": "{\"notes\": [\"Do review papers have a higher median citation count than articles? Show a bar chart with group sizes on hover.\", \"Only compare those two types in this sample.\"], \"selected_results\": []}",
+  "invite": true,
+  "curation_usd": 0.00630675
+}

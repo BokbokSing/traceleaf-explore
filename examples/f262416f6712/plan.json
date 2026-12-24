@@ -1,0 +1,23 @@
+{
+  "title": "Team Size vs Category Count",
+  "reuse": false,
+  "method": "Analyze all 18 records from works.csv. Use fields team_size and category_count as numeric counts per paper; keep work_id, title, year, and authors for inspection. Compute: (1) a scatter association summary (Pearson and Spearman on the 18 pairs), (2) a rank-ordered table of papers by team_size descending, and (3) an exception flag for papers where the largest team_size does not align with the largest category_count (and vice versa). Integrity checks: confirm team_size and category_count parse as integers; check for missing/duplicate rows; keep values as record-level counts, not normalized measures. Report n=18. Because the collection is a relevance-ranked search sample, treat any association as descriptive only, not population-level inference.",
+  "view": "Use a compact scatterplot with team_size on the x-axis and category_count on the y-axis. Encode each paper as a point with deterministic horizontal/vertical micro-jitter when values repeat so overlapping papers remain distinguishable. Color points by category_count using a small discrete palette, and add direct hover tooltips with title, year, authors, team_size, category_count, and URL. Add a subtle trend line only as a visual guide, not as evidence of causality. Include interactive filtering/highlighting on hover and click to pin a record. For inspecting exceptions, add a linked sortable table beneath the plot ordered by team_size and category_count, with repeated values visually grouped so ties are easy to spot. This combination fits the small sample and makes it easy to see whether the largest teams also have more subject categories, while exposing outliers and ties.",
+  "strategy": "Plot is preferable to a heavier statistical model because the dataset is tiny (18 rows) and the question is exploratory: one numeric-to-numeric relationship plus exception inspection. A scatterplot with jitter handles repeated values better than a plain table or boxplot, and hover/click interactions are enough for record-level inspection without clutter. A local rank correlation summary is appropriate as a descriptive check, but not a formal generalization because the data are a search sample and category_count is an indexing label, not a latent interdisciplinarity metric. Use Plot for concise declarative rendering; use a custom deterministic jitter function rather than random noise so repeated values stay comparable across interactions.",
+  "lookup": [
+    "Plot.plot",
+    "Plot.dot",
+    "Plot.text",
+    "Plot.ruleY",
+    "Plot.linearRegressionY",
+    "d3.sort",
+    "d3.group"
+  ],
+  "sample_size": 18,
+  "limitations": [
+    "This is a small search sample, not a census of all related papers.",
+    "Records are returned in arXiv relevance order, which can bias the sample toward certain topics or years.",
+    "category_count is the number of arXiv subject codes on the record, not an independent measure of interdisciplinarity.",
+    "Any observed association is descriptive only and should not be generalized beyond this sample."
+  ]
+}

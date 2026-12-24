@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The computed 1960s–2000s means are weighted correctly as sum(sum_d)/sum(n), and the checks show all 10 team sizes have complete five-decade coverage with positive counts and zero reconstruction error.",
+  "repair": ""
+}

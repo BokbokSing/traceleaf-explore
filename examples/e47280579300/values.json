@@ -1,0 +1,510 @@
+{
+  "summary": "300 works are fully assigned across 13 fields and 34 field–subfield tiles. All works have field/subfield values; counts sum to 300 at field level and 300 at subfield level.",
+  "data": {
+    "root": {
+      "id": "root",
+      "label": "All works",
+      "count": 300,
+      "share_of_300": 1.0,
+      "children": [
+        {
+          "id": "field::Social Sciences",
+          "label": "Social Sciences",
+          "field": "Social Sciences",
+          "subfield": null,
+          "count": 177,
+          "share_of_300": 0.59,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Social Sciences::Library and Information Sciences",
+              "label": "Library and Information Sciences",
+              "field": "Social Sciences",
+              "subfield": "Library and Information Sciences",
+              "count": 155,
+              "share_of_300": 0.5166666666666667,
+              "parent_share": 0.8757062146892656,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::General Social Sciences",
+              "label": "General Social Sciences",
+              "field": "Social Sciences",
+              "subfield": "General Social Sciences",
+              "count": 5,
+              "share_of_300": 0.016666666666666666,
+              "parent_share": 0.02824858757062147,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::Education",
+              "label": "Education",
+              "field": "Social Sciences",
+              "subfield": "Education",
+              "count": 4,
+              "share_of_300": 0.013333333333333334,
+              "parent_share": 0.022598870056497175,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::Communication",
+              "label": "Communication",
+              "field": "Social Sciences",
+              "subfield": "Communication",
+              "count": 3,
+              "share_of_300": 0.01,
+              "parent_share": 0.01694915254237288,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::Political Science and International Relations",
+              "label": "Political Science and International Relations",
+              "field": "Social Sciences",
+              "subfield": "Political Science and International Relations",
+              "count": 3,
+              "share_of_300": 0.01,
+              "parent_share": 0.01694915254237288,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::Sociology and Political Science",
+              "label": "Sociology and Political Science",
+              "field": "Social Sciences",
+              "subfield": "Sociology and Political Science",
+              "count": 3,
+              "share_of_300": 0.01,
+              "parent_share": 0.01694915254237288,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::Human Factors and Ergonomics",
+              "label": "Human Factors and Ergonomics",
+              "field": "Social Sciences",
+              "subfield": "Human Factors and Ergonomics",
+              "count": 2,
+              "share_of_300": 0.006666666666666667,
+              "parent_share": 0.011299435028248588,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::Demography",
+              "label": "Demography",
+              "field": "Social Sciences",
+              "subfield": "Demography",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.005649717514124294,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Social Sciences::Law",
+              "label": "Law",
+              "field": "Social Sciences",
+              "subfield": "Law",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.005649717514124294,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Business, Management and Accounting",
+          "label": "Business, Management and Accounting",
+          "field": "Business, Management and Accounting",
+          "subfield": null,
+          "count": 44,
+          "share_of_300": 0.14666666666666667,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Business, Management and Accounting::Management of Technology and Innovation",
+              "label": "Management of Technology and Innovation",
+              "field": "Business, Management and Accounting",
+              "subfield": "Management of Technology and Innovation",
+              "count": 30,
+              "share_of_300": 0.1,
+              "parent_share": 0.6818181818181818,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Business, Management and Accounting::Strategy and Management",
+              "label": "Strategy and Management",
+              "field": "Business, Management and Accounting",
+              "subfield": "Strategy and Management",
+              "count": 8,
+              "share_of_300": 0.02666666666666667,
+              "parent_share": 0.18181818181818182,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Business, Management and Accounting::Organizational Behavior and Human Resource Management",
+              "label": "Organizational Behavior and Human Resource Management",
+              "field": "Business, Management and Accounting",
+              "subfield": "Organizational Behavior and Human Resource Management",
+              "count": 4,
+              "share_of_300": 0.013333333333333334,
+              "parent_share": 0.09090909090909091,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Business, Management and Accounting::Accounting",
+              "label": "Accounting",
+              "field": "Business, Management and Accounting",
+              "subfield": "Accounting",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.022727272727272728,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Business, Management and Accounting::Management Information Systems",
+              "label": "Management Information Systems",
+              "field": "Business, Management and Accounting",
+              "subfield": "Management Information Systems",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.022727272727272728,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Arts and Humanities",
+          "label": "Arts and Humanities",
+          "field": "Arts and Humanities",
+          "subfield": null,
+          "count": 23,
+          "share_of_300": 0.07666666666666666,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Arts and Humanities::History and Philosophy of Science",
+              "label": "History and Philosophy of Science",
+              "field": "Arts and Humanities",
+              "subfield": "History and Philosophy of Science",
+              "count": 23,
+              "share_of_300": 0.07666666666666666,
+              "parent_share": 1.0,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Psychology",
+          "label": "Psychology",
+          "field": "Psychology",
+          "subfield": null,
+          "count": 13,
+          "share_of_300": 0.043333333333333335,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Psychology::Social Psychology",
+              "label": "Social Psychology",
+              "field": "Psychology",
+              "subfield": "Social Psychology",
+              "count": 8,
+              "share_of_300": 0.02666666666666667,
+              "parent_share": 0.6153846153846154,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Psychology::Developmental and Educational Psychology",
+              "label": "Developmental and Educational Psychology",
+              "field": "Psychology",
+              "subfield": "Developmental and Educational Psychology",
+              "count": 2,
+              "share_of_300": 0.006666666666666667,
+              "parent_share": 0.15384615384615385,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Psychology::Experimental and Cognitive Psychology",
+              "label": "Experimental and Cognitive Psychology",
+              "field": "Psychology",
+              "subfield": "Experimental and Cognitive Psychology",
+              "count": 2,
+              "share_of_300": 0.006666666666666667,
+              "parent_share": 0.15384615384615385,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Psychology::Applied Psychology",
+              "label": "Applied Psychology",
+              "field": "Psychology",
+              "subfield": "Applied Psychology",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.07692307692307693,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Computer Science",
+          "label": "Computer Science",
+          "field": "Computer Science",
+          "subfield": null,
+          "count": 12,
+          "share_of_300": 0.04,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Computer Science::Artificial Intelligence",
+              "label": "Artificial Intelligence",
+              "field": "Computer Science",
+              "subfield": "Artificial Intelligence",
+              "count": 8,
+              "share_of_300": 0.02666666666666667,
+              "parent_share": 0.6666666666666666,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Computer Science::Computer Science Applications",
+              "label": "Computer Science Applications",
+              "field": "Computer Science",
+              "subfield": "Computer Science Applications",
+              "count": 2,
+              "share_of_300": 0.006666666666666667,
+              "parent_share": 0.16666666666666666,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Computer Science::Information Systems",
+              "label": "Information Systems",
+              "field": "Computer Science",
+              "subfield": "Information Systems",
+              "count": 2,
+              "share_of_300": 0.006666666666666667,
+              "parent_share": 0.16666666666666666,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Economics, Econometrics and Finance",
+          "label": "Economics, Econometrics and Finance",
+          "field": "Economics, Econometrics and Finance",
+          "subfield": null,
+          "count": 9,
+          "share_of_300": 0.03,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Economics, Econometrics and Finance::Economics and Econometrics",
+              "label": "Economics and Econometrics",
+              "field": "Economics, Econometrics and Finance",
+              "subfield": "Economics and Econometrics",
+              "count": 9,
+              "share_of_300": 0.03,
+              "parent_share": 1.0,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Physics and Astronomy",
+          "label": "Physics and Astronomy",
+          "field": "Physics and Astronomy",
+          "subfield": null,
+          "count": 9,
+          "share_of_300": 0.03,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Physics and Astronomy::Statistical and Nonlinear Physics",
+              "label": "Statistical and Nonlinear Physics",
+              "field": "Physics and Astronomy",
+              "subfield": "Statistical and Nonlinear Physics",
+              "count": 9,
+              "share_of_300": 0.03,
+              "parent_share": 1.0,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Medicine",
+          "label": "Medicine",
+          "field": "Medicine",
+          "subfield": null,
+          "count": 5,
+          "share_of_300": 0.016666666666666666,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Medicine::Public Health, Environmental and Occupational Health",
+              "label": "Public Health, Environmental and Occupational Health",
+              "field": "Medicine",
+              "subfield": "Public Health, Environmental and Occupational Health",
+              "count": 3,
+              "share_of_300": 0.01,
+              "parent_share": 0.6,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Medicine::Epidemiology",
+              "label": "Epidemiology",
+              "field": "Medicine",
+              "subfield": "Epidemiology",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.2,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Medicine::Infectious Diseases",
+              "label": "Infectious Diseases",
+              "field": "Medicine",
+              "subfield": "Infectious Diseases",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.2,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Environmental Science",
+          "label": "Environmental Science",
+          "field": "Environmental Science",
+          "subfield": null,
+          "count": 4,
+          "share_of_300": 0.013333333333333334,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Environmental Science::Management, Monitoring, Policy and Law",
+              "label": "Management, Monitoring, Policy and Law",
+              "field": "Environmental Science",
+              "subfield": "Management, Monitoring, Policy and Law",
+              "count": 2,
+              "share_of_300": 0.006666666666666667,
+              "parent_share": 0.5,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Environmental Science::Ecology",
+              "label": "Ecology",
+              "field": "Environmental Science",
+              "subfield": "Ecology",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.25,
+              "level": "subfield"
+            },
+            {
+              "id": "subfield::Environmental Science::Nature and Landscape Conservation",
+              "label": "Nature and Landscape Conservation",
+              "field": "Environmental Science",
+              "subfield": "Nature and Landscape Conservation",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 0.25,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Biochemistry, Genetics and Molecular Biology",
+          "label": "Biochemistry, Genetics and Molecular Biology",
+          "field": "Biochemistry, Genetics and Molecular Biology",
+          "subfield": null,
+          "count": 1,
+          "share_of_300": 0.0033333333333333335,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Biochemistry, Genetics and Molecular Biology::Genetics",
+              "label": "Genetics",
+              "field": "Biochemistry, Genetics and Molecular Biology",
+              "subfield": "Genetics",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 1.0,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Decision Sciences",
+          "label": "Decision Sciences",
+          "field": "Decision Sciences",
+          "subfield": null,
+          "count": 1,
+          "share_of_300": 0.0033333333333333335,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Decision Sciences::Management Science and Operations Research",
+              "label": "Management Science and Operations Research",
+              "field": "Decision Sciences",
+              "subfield": "Management Science and Operations Research",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 1.0,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Energy",
+          "label": "Energy",
+          "field": "Energy",
+          "subfield": null,
+          "count": 1,
+          "share_of_300": 0.0033333333333333335,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Energy::General Energy",
+              "label": "General Energy",
+              "field": "Energy",
+              "subfield": "General Energy",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 1.0,
+              "level": "subfield"
+            }
+          ]
+        },
+        {
+          "id": "field::Engineering",
+          "label": "Engineering",
+          "field": "Engineering",
+          "subfield": null,
+          "count": 1,
+          "share_of_300": 0.0033333333333333335,
+          "level": "field",
+          "children": [
+            {
+              "id": "subfield::Engineering::Civil and Structural Engineering",
+              "label": "Civil and Structural Engineering",
+              "field": "Engineering",
+              "subfield": "Civil and Structural Engineering",
+              "count": 1,
+              "share_of_300": 0.0033333333333333335,
+              "parent_share": 1.0,
+              "level": "subfield"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "works_total": 300,
+    "works_valid": 300,
+    "works_excluded_missing_field_or_subfield": 0,
+    "missing_field": 0,
+    "missing_subfield": 0,
+    "field_count_total": 300,
+    "subfield_count_total": 300,
+    "num_fields": 13,
+    "num_subfields": 34,
+    "field_totals_match_works": true,
+    "subfield_totals_match_fields": true,
+    "denominator": 300
+  }
+}

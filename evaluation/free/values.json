@@ -1,0 +1,29 @@
+{
+  "summary": "In this local sample, review works have a median cited_by_count of 130.0 versus 39.0 for articles, so reviews do have the higher median. The bar chart comparison uses n=15 reviews and n=261 articles; this is a sample-only result.",
+  "data": [
+    {
+      "type": "review",
+      "n": 15,
+      "median_cited_by_count": 130.0
+    },
+    {
+      "type": "article",
+      "n": 261,
+      "median_cited_by_count": 39.0
+    }
+  ],
+  "checks": {
+    "filtered_rows": 276,
+    "group_counts": {
+      "review": 15,
+      "article": 261
+    },
+    "group_medians": {
+      "review": 130.0,
+      "article": 39.0
+    },
+    "numeric_cited_by_count": true,
+    "both_groups_present": true,
+    "review_higher_than_article": true
+  }
+}

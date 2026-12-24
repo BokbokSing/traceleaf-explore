@@ -1,0 +1,6 @@
+{
+  "title": "Median Team Size by Year",
+  "reuse": false,
+  "method": "Using works.csv and authorship.csv, join on work_id. For each work, count distinct author_id values from authorship.csv to get authors per work. Attach publication year from works.csv (year field; convert to integer and exclude missing/invalid years). Then, for each year, compute: (1) number of works in that year, and (2) median authors-per-work across those works. Keep only years with at least 5 works. Integrity checks: ensure every counted work has a year; if a work appears multiple times in authorship.csv, deduplicate author_id within work_id before counting; do not use works.team_size unless needed as a cross-check, since it may undercount due to missing IDs. Units: authors per work, works per year.",
+  "view": "Use a line chart or dot-and-line chart with publication year on the x-axis and median authors per work on the y-axis. Add a hover tooltip for each year showing year, median authors per work, and annual sample size (number of works). This directly shows the trend while making the sample-size context available on demand. If preferred, add a subtle secondary label or annotation for sample size, but keep it in the tooltip to avoid clutter."
+}

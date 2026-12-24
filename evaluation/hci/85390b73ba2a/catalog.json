@@ -1,0 +1,47 @@
+{
+  "files": {
+    "works.csv": {
+      "rows": 18,
+      "columns": [
+        "work_id",
+        "title",
+        "year",
+        "team_size",
+        "authors",
+        "primary_category",
+        "category_count",
+        "url"
+      ],
+      "examples": [
+        {
+          "work_id": "A2502.05870",
+          "title": "Understanding Design Fixation in Generative AI",
+          "year": "2025",
+          "team_size": "6",
+          "authors": "Liuqing Chen | Yaxuan Song | Chunyuan Zheng | Qianzhi Jing | Preben Hansen | Lingyun Sun",
+          "primary_category": "cs.HC",
+          "category_count": "1",
+          "url": "https://arxiv.org/abs/2502.05870v1"
+        },
+        {
+          "work_id": "A2403.11164",
+          "title": "The Effects of Generative AI on Design Fixation and Divergent Thinking",
+          "year": "2024",
+          "team_size": "5",
+          "authors": "Samangi Wadinambiarachchi | Ryan M. Kelly | Saumya Pareek | Qiushi Zhou | Eduardo Velloso",
+          "primary_category": "cs.HC",
+          "category_count": "1",
+          "url": "https://arxiv.org/abs/2403.11164v1"
+        }
+      ],
+      "sha256": "3452d4418f7cf6efb146fddc0f25299a0938ae8c970a317669b659cc12ed4b36"
+    }
+  },
+  "source": {
+    "source": "https://export.arxiv.org/api/query?search_query=all:%22design%20fixation%22&start=0&max_results=18",
+    "retrieved": "2026-12-23T08:09:36Z",
+    "works": 18,
+    "population": "arXiv search for the phrase “design fixation”. First 18 records, API relevance order. Original submission year and authors on the returned version. Includes related papers. This is a search sample, not a census.",
+    "category_count": "Number of arXiv subject codes on a record. These are indexing labels, not independent measures of interdisciplinarity."
+  }
+}

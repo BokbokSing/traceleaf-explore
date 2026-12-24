@@ -1,0 +1,4 @@
+{
+  "valid": true,
+  "finding": "The rendered view shows the scatterplot, the title search box, and the table with visible records; no missing marks, severe overlap, or blocking clipping is apparent. The search control is present for finding a paper by title while keeping the rest visible."
+}

@@ -1,0 +1,5 @@
+{
+  "valid": true,
+  "finding": "The computed medians support the question: in this sample, reviews have a higher median cited_by_count than articles (130 vs 39), with sample sizes n=15 and n=261 respectively.",
+  "repair": ""
+}

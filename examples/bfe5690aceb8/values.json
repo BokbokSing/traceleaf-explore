@@ -1,0 +1,97 @@
+{
+  "summary": "Within this sample, review median cited_by_count is 130 (n=15) versus article median 39 (n=261). Reviews have a higher median citation count than articles by 91; this is sample-only, and 0 rows with non-numeric cited_by_count were excluded.",
+  "data": {
+    "chart": {
+      "title": "Review vs Article Citations",
+      "mark": "bar",
+      "encoding": {
+        "x": {
+          "field": "type",
+          "type": "nominal",
+          "sort": [
+            "review",
+            "article"
+          ],
+          "title": "Work type"
+        },
+        "y": {
+          "field": "median_cited_by_count",
+          "type": "quantitative",
+          "title": "Median cited_by_count"
+        },
+        "tooltip": [
+          {
+            "field": "type",
+            "type": "nominal",
+            "title": "Type"
+          },
+          {
+            "field": "median_cited_by_count",
+            "type": "quantitative",
+            "title": "Median cited_by_count"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Group size n"
+          }
+        ]
+      },
+      "data": [
+        {
+          "type": "review",
+          "median_cited_by_count": 130.0,
+          "n": 15
+        },
+        {
+          "type": "article",
+          "median_cited_by_count": 39.0,
+          "n": 261
+        }
+      ]
+    },
+    "groups": [
+      {
+        "type": "review",
+        "median_cited_by_count": 130.0,
+        "n": 15
+      },
+      {
+        "type": "article",
+        "median_cited_by_count": 39.0,
+        "n": 261
+      }
+    ]
+  },
+  "checks": {
+    "rows_total": 300,
+    "rows_filtered_types": 276,
+    "rows_used": 276,
+    "excluded_non_numeric_cited_by_count": 0,
+    "group_counts": {
+      "article": 261,
+      "review": 15
+    },
+    "group_medians": {
+      "article": 39.0,
+      "review": 130.0
+    },
+    "group_min": {
+      "article": 19.0,
+      "review": 32.0
+    },
+    "group_max": {
+      "article": 1427.0,
+      "review": 2090.0
+    },
+    "present_types": [
+      "article",
+      "review"
+    ],
+    "comparison": {
+      "higher_median_group": "review",
+      "median_difference_review_minus_article": 91.0,
+      "median_ratio_review_over_article": 3.3333333333333335
+    }
+  }
+}
