@@ -339,6 +339,13 @@ export function Home({
         <div className="homeTop">
           <b>{shelf || page}</b>
           <span className="spacer" />
+          <button
+            className="openLocalPDF"
+            title="Read a PDF on this device"
+            onClick={() => action("pdf")}
+          >
+            <FileText /> Open PDF
+          </button>
           <form
             className="newCanvas"
             onSubmit={(e) => {

@@ -16,7 +16,27 @@ from render import chromium_path
 
 
 def check_reading(p, papers, screenshots=None):
-    """Both issues must work without cached manuscripts or third-party requests."""
+    """Mock only the arXiv transport, and exercise the real PDF renderer."""
+    fixture = p.context.new_page()
+    fixture.set_content(
+        '<p>Fixture: page one</p><p style="break-before:page">Fixture: page two</p>'
+    )
+    pdf = fixture.pdf()
+    fixture.close()
+    fetched = []
+
+    def provide(route):
+        req = route.request
+        assert req.method == "GET" and not req.headers.get("authorization")
+        assert not req.headers.get("referer")
+        fetched.append(req.url)
+        route.fulfill(
+            body=pdf,
+            content_type="application/pdf",
+            headers={"Access-Control-Allow-Origin": "*"},
+        )
+
+    p.route("https://arxiv.org/pdf/*", provide)
     records = {r["title"]: r for r in papers if r.get("preprint")}
     seen = set()
     for index, count in enumerate((4, 5)):
@@ -25,18 +45,13 @@ def check_reading(p, papers, screenshots=None):
         for _ in range(count):
             issue.get_by_title("Next leaf", exact=True).click()
             spread = issue.locator(".leaves")
-            note = spread.locator(".notePage")
-            expect(note.locator(".noteArt")).to_be_visible()
-            assert len(note.locator(".noteText").inner_text()) > 50
-            assert spread.evaluate(
-                """el => ['.notePage','.guide'].every(selector => {
-                  const n = el.querySelector(selector);
-                  return n.scrollHeight <= n.clientHeight && n.scrollWidth <= n.clientWidth;
-                })"""
-            )
+            image = spread.get_by_alt_text("PDF first page")
+            expect(image).to_be_visible()
+            assert image.evaluate("img => img.naturalWidth >= 500")
+            assert not spread.locator(".noteArt").count()
             record = records[spread.locator("h2").inner_text()]
             url = record["preprint"].replace("/abs/", "/pdf/")
-            link = spread.get_by_role("link", name="Read preprint")
+            link = spread.get_by_role("link", name="arXiv")
             expect(link).to_have_attribute("href", url)
             expect(link).to_have_attribute("target", "_blank")
             seen.add(url)
@@ -45,20 +60,43 @@ def check_reading(p, papers, screenshots=None):
     assert len(seen) == len(records) == 9
     issue.get_by_title("Previous leaf", exact=True).click()
     issue.get_by_title("Previous leaf", exact=True).click()
-    issue.get_by_role("button", name="Open record").click()
-    record = p.locator(".noPDF")
-    expect(record).to_contain_text("Chorong Park")
-    expect(record.locator(".readingSummary")).to_contain_text("Fifteen")
-    expect(record.locator(".readSource")).to_have_attribute(
-        "href", "https://arxiv.org/pdf/2108.06451v1"
+    issue.get_by_role("button", name="Open paper").click()
+    expect(p.locator(".reader .textLayer")).to_contain_text("Fixture: page one")
+    p.get_by_title("Next page", exact=True).click()
+    expect(p.locator(".reader .textLayer")).to_contain_text("Fixture: page two")
+    assert len(fetched) == 9 and set(fetched) == seen
+    p.get_by_title("Zoom page").click()
+    p.locator(".reader .pdfscroll").evaluate("view=>view.scrollTop=220")
+    p.locator(".reader .readhead b").dblclick()
+    expect(p.locator(".reader.focused .textLayer")).to_contain_text("Fixture: page two")
+    expect(p.locator(".reader.focused .readtools")).to_contain_text("150%")
+    p.keyboard.press("Escape")
+    expect(p.locator(".reader:not(.focused) .textLayer")).to_contain_text(
+        "Fixture: page two"
     )
-    expect(p.locator(".readtools")).to_have_count(0)
+    assert (
+        abs(p.locator(".reader .pdfscroll").evaluate("view=>view.scrollTop") - 220) < 3
+    )
+    p.get_by_title("Close reading", exact=True).click()
+    p.locator(".paperCard b").dblclick()
+    expect(p.locator(".reader.focused .textLayer")).to_contain_text("Fixture: page two")
+    p.get_by_title("Return to desk", exact=True).click()
+    p.get_by_title("Close reading", exact=True).click()
     p.get_by_title("Back to shelf", exact=True).click()
+    print("PASS double-click on title and card, Esc, zoom and reading position")
     p.locator(".tabs").get_by_text("Papers", exact=True).click()
-    expect(p.locator(".shelfPaper .noteThumb")).to_have_count(len(papers))
-    print(
-        "PASS two issues, nine illustrated reading notes, full author record and shelf"
+    expect(p.locator(".shelfPaper .paper-thumb")).to_have_count(len(papers))
+    assert len(fetched) == 9
+    p.get_by_title("Home", exact=True).first.click()
+    with p.expect_file_chooser() as chooser:
+        p.get_by_role("button", name="Open PDF", exact=True).first.click()
+    chooser.value.set_files(
+        {"name": "local.pdf", "mimeType": "application/pdf", "buffer": pdf}
     )
+    expect(p.locator(".reader .textLayer")).to_contain_text("Fixture: page one")
+    expect(p.locator(".reader [title='Ask this page']")).to_have_count(0)
+    assert len(fetched) == 9
+    print("PASS two issues, nine PDF previews, page turns and local PDF import")
 
 
 def check(base, screenshots):

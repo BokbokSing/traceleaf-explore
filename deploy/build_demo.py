@@ -145,7 +145,7 @@ def build(site, archive):
                 "<head>",
                 """<head>
     <meta name="referrer" content="no-referrer" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'" />""",
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://arxiv.org/pdf/; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://carlbergstrom.com/publications/pdfs/2018Science.pdf; object-src 'none'; form-action 'none'; base-uri 'none'" />""",
             )
             .replace("TraceLeaf · 循页", "TraceLeaf · Interactive replay")
         )

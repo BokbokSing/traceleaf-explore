@@ -155,9 +155,8 @@ def test_browser(pw, output):
         click("Cancel plan")
         print("PASS second dataset and 8 → 8 → 7 → undo, scoped review", flush=True)
         paste("https://arxiv.org/abs/2403.11164")
-        el(".paper.chosen .paperCard").wait_for()
+        el(".paper.chosen .reader").wait_for()
         assert scene()[-1]["work"] == "A2403.11164"
-        el("article.paper .paperCard").last.get_by_text("Open PDF", exact=True).click()
         ready()
         assert "2403.11164" in el(".readfoot").inner_text()
         click("Close reading")

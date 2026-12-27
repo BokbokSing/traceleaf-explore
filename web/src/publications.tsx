@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { bendPage } from "./leaf";
 import { Thumb } from "./reader";
-import { readingNote, SourceLink } from "./readingNotes";
+import { FocusButton, hasPDF, readingVersion, SourceLink } from "./reading";
 import {
   caption,
   changeProject,
@@ -57,6 +57,7 @@ export { Cover };
 type Desk = { papers: Papers; take: (ids: string[], from?: string) => void };
 export function Magazine({
   issue: i,
+  focusPaper,
   papers,
   take,
   close,
@@ -73,6 +74,7 @@ export function Magazine({
   selected: boolean;
   unfinished: number;
   issue: Issue;
+  focusPaper: (p: Paper) => void;
   close: () => void;
   turn: (n: number) => void;
   page: number;
@@ -192,9 +194,7 @@ export function Magazine({
           <>
             <div className="plate">
               <button
-                title={
-                  p.pdf || p.file ? "Read on canvas" : "Open record on canvas"
-                }
+                title={hasPDF(p) ? "Read on canvas" : "Open record on canvas"}
                 onClick={() => take([p.id])}
                 draggable
                 onDragStart={dragPapers([p.id])}
@@ -215,11 +215,14 @@ export function Magazine({
               <div className="readingActions">
                 <button className="solid" onClick={() => take([p.id])}>
                   <BookOpen />
-                  {p.pdf || p.file ? "Open paper" : "Open record"}
+                  {hasPDF(p) ? "Open paper" : "Open record"}
                 </button>
+                {hasPDF(p) && (
+                  <FocusButton shortcut onClick={() => focusPaper(p)} />
+                )}
                 <SourceLink paper={p} />
               </div>
-              {p.version && <small>{p.version}</small>}
+              {(p.version || hasPDF(p)) && <small>{readingVersion(p)}</small>}
             </div>
           </>
         )}
@@ -272,6 +275,7 @@ export function Magazine({
 }
 export function Card({
   paper: p,
+  focus,
   open,
   collect,
   saved,
@@ -279,12 +283,16 @@ export function Card({
 }: {
   paper: Paper;
   open: () => void;
+  focus: () => void;
   collect: () => void;
   saved: boolean;
   page: number;
 }) {
   return (
-    <div className="paperCard">
+    <div
+      className="paperCard"
+      title={hasPDF(p) ? "Double-click to focus" : undefined}
+    >
       <div>
         <Thumb paper={p} />
         <div>
@@ -304,12 +312,9 @@ export function Card({
           <Bookmark fill={saved ? "currentColor" : "none"} />
         </button>
         <div className="spacer" />
+        {hasPDF(p) && <FocusButton shortcut onClick={focus} />}
         <button onClick={open}>
-          {p.pdf || p.file
-            ? page > 1
-              ? "Resume · p. " + page
-              : "Open PDF"
-            : "Details"}{" "}
+          {hasPDF(p) ? (page > 1 ? "Page " + page : "Open PDF") : "Details"}{" "}
           <ArrowRight />
         </button>
       </div>
@@ -395,10 +400,10 @@ export function Details({
         <h3>{p.title}</h3>
         <p>{p.by.join(", ")}</p>
         <small>{[p.year, p.field].filter(Boolean).join(" · ")}</small>
-        <p>{readingNote(p)?.text || p.topic}</p>
+        <p>{p.topic}</p>
         <button className="solid" onClick={open}>
           <BookOpen />
-          {p.pdf || p.file ? "Read paper" : "View record"}
+          {hasPDF(p) ? "Read paper" : "View record"}
         </button>{" "}
         <button title="Add to collection" onClick={collect}>
           <Bookmark />
@@ -410,7 +415,7 @@ export function Details({
           </a>
         )}
         <p>
-          {p.version || "Metadata only"}
+          {readingVersion(p)}
           {p.seed
             ? " · Earlier manuscript, distinct from the 2019 journal version."
             : ""}

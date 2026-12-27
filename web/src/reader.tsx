@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ConfirmShare } from "./trial";
 import {
   ChevronLeft,
@@ -7,7 +7,6 @@ import {
   Crop,
   ExternalLink,
   Highlighter,
-  PanelRightOpen,
   Search,
   Send,
   TextQuote,
@@ -17,10 +16,48 @@ import { getAsset, saveAsset, type Paper, type Clip } from "./research";
 import { TextOverlay, marks, enclose, type Passage } from "./passage";
 import { record as recordInterest } from "./memory";
 import { api, type Item } from "./store";
-import { EditorialCover, readingNote, SourceLink } from "./readingNotes";
+import {
+  FocusButton,
+  arxivPDF,
+  authorPDF,
+  documentKey,
+  readingVersion,
+  SourceLink,
+} from "./reading";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 
 const cache = new Map<string, Promise<PDFDocumentProxy>>();
+async function fetchPreprint(p: Paper) {
+  const url = arxivPDF(p);
+  if (!url) throw new Error("No preprint");
+  const response = await fetch(url, {
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    redirect: "error",
+    signal: AbortSignal.timeout(60000),
+  });
+  if (
+    !response.ok ||
+    !response.body ||
+    !response.headers.get("Content-Type")?.startsWith("application/pdf")
+  ) {
+    throw new Error("PDF unavailable");
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > 80_000_000) {
+      await reader.cancel();
+      throw new Error("PDF too large");
+    }
+    chunks.push(value);
+  }
+  return new Uint8Array(await new Blob(chunks).arrayBuffer());
+}
 async function start(p: Paper) {
   const pdf = await import("pdfjs-dist");
   pdf.GlobalWorkerOptions.workerSrc = (
@@ -28,7 +65,9 @@ async function start(p: Paper) {
   ).default;
   const source = p.file
     ? { data: new Uint8Array(await (await getAsset(p.file)).arrayBuffer()) }
-    : { url: p.pdf! };
+    : p.pdf
+      ? { url: p.pdf }
+      : { data: await fetchPreprint(p) };
   return pdf.getDocument({
     ...source,
     useSystemFonts: true,
@@ -36,7 +75,7 @@ async function start(p: Paper) {
   }).promise;
 }
 function load(p: Paper) {
-  const k = p.file || p.pdf!;
+  const k = documentKey(p)!;
   if (!cache.has(k)) {
     const doc = start(p);
     cache.set(k, doc);
@@ -118,46 +157,80 @@ export function Thumb({
   paper: Paper;
   spread?: boolean;
 }) {
-  if (!p.file && !p.pdf) return <EditorialCover paper={p} spread={spread} />;
-  return <PagePreview key={p.file || p.pdf} paper={p} spread={spread} />;
+  const key = documentKey(p);
+  // A shelf can contain hundreds of items. Download only a selected spread
+  // or reader, and reuse its first page in cards and the shelf afterwards.
+  if (!key || (!spread && !p.pdf && !p.file && !previews.has(key)))
+    return <RecordThumb paper={p} spread={spread} />;
+  return <PagePreview key={key} paper={p} spread={spread} />;
+}
+function RecordThumb({ paper: p, spread }: { paper: Paper; spread: boolean }) {
+  if (!spread)
+    return (
+      <span className="paper-thumb catalogThumb" aria-hidden="true">
+        {p.year || "Link"}
+      </span>
+    );
+  return (
+    <span className="recordSheet">
+      <strong>{p.title}</strong>
+      <span>{p.by.join(", ")}</span>
+      <span>{[p.year, p.field].filter(Boolean).join(" · ")}</span>
+    </span>
+  );
 }
 function PagePreview({ paper: p, spread }: { paper: Paper; spread: boolean }) {
-  const k = p.file || p.pdf || "";
+  const k = documentKey(p)!;
   const [url, set] = useState(previews.get(k));
+  const [failed, fail] = useState(false);
   useEffect(() => {
-    if (!k || previews.has(k)) {
+    if (previews.has(k)) {
       set(previews.get(k));
       return;
     }
     let active = true;
     load(p)
       .then(async (d) => {
+        if (!active) return;
         const page = await d.getPage(1);
         if (!active) return;
         const cv = document.createElement("canvas"),
           v = page.getViewport({
-            scale: 240 / page.getViewport({ scale: 1 }).width,
+            scale: 680 / page.getViewport({ scale: 1 }).width,
           });
         cv.width = v.width;
         cv.height = v.height;
         await page.render({ canvas: cv, viewport: v }).promise;
-        const result = cv.toDataURL("image/jpeg", 0.77);
+        const result = cv.toDataURL("image/jpeg", 0.9);
         previews.set(k, result);
         if (active) set(result);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) fail(true);
+      });
     return () => {
       active = false;
     };
   }, [k]);
-  return url ? (
-    <img className="paper-thumb" src={url} alt="PDF first page" />
-  ) : (
-    <EditorialCover paper={p} spread={spread} />
+  if (url)
+    return <img className="paper-thumb" src={url} alt="PDF first page" />;
+  if (!spread) return <RecordThumb paper={p} spread={false} />;
+  return (
+    <span className="pdfStatus" role="status">
+      {failed ? "Preview unavailable · Open paper" : "Loading PDF…"}
+    </span>
   );
 }
+export type ReadingPosition = {
+  page: number;
+  zoom: number;
+  y: number;
+  x: number;
+};
 type ReaderProps = {
+  position: React.MutableRefObject<ReadingPosition | undefined>;
   playback: boolean;
+  openLocal: () => void;
   confirmShare: ConfirmShare;
   refreshUsage: () => void;
   paper: Paper;
@@ -187,7 +260,9 @@ const boxStyle = ([x, y, w, h]: Box) => ({
   height: h * 100 + "%",
 });
 export function Reader({
+  position,
   playback,
+  openLocal,
   confirmShare,
   refreshUsage,
   paper: p,
@@ -208,7 +283,9 @@ export function Reader({
 }: ReaderProps) {
   const [doc, setDoc] = useState<PDFDocumentProxy>();
   const [error, fail] = useState("");
-  const note = readingNote(p);
+  const key = documentKey(p);
+  const hosted = !key && authorPDF(p);
+  const [attempt, retry] = useState(0);
   const [wordsHere, tokens] = useState<Token[]>([]);
   const [loaded, ready] = useState(false);
   const [drag, setDrag] = useState<Box>();
@@ -256,25 +333,58 @@ export function Reader({
   }>();
   const [hits, matches] = useState<number[]>([]),
     [looking, wait] = useState(false);
+  const resume = useRef<ReadingPosition | undefined>(undefined);
   const [zoom, scale] = useState(1);
   const canvas = useRef<HTMLCanvasElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
+  // The canvas and the focus pane mount independent reader instances.
+  // Restore after the previous instance has committed its position, once
+  // the new page has dimensions and the loading message has disappeared.
+  useLayoutEffect(() => {
+    resume.current = position.current;
+    if (resume.current?.page === page) scale(resume.current.zoom);
+  }, [position]);
+  useLayoutEffect(() => {
+    const view = scroll.current;
+    if (!loaded || !view) return;
+    const saved = resume.current;
+    resume.current = undefined;
+    view.scrollTo(
+      saved?.page === page ? saved.x * view.scrollWidth : 0,
+      saved?.page === page ? saved.y * view.scrollHeight : 0,
+    );
+    return () => {
+      position.current = {
+        page,
+        zoom: Number(view.dataset.zoom || 1),
+        x: view.scrollLeft / Math.max(1, view.scrollWidth),
+        y: view.scrollTop / Math.max(1, view.scrollHeight),
+      };
+    };
+  }, [loaded, position]);
   const citation = {
     work: p.id,
     page,
     fingerprint: p.fingerprint || doc?.fingerprints[0] || p.file,
-    version: p.version || p.url || "Local document",
+    version: p.version || arxivPDF(p) || p.url || "Local document",
   };
   useEffect(() => {
-    if (p.file || p.pdf)
-      load(p)
-        .then(setDoc)
-        .catch(() =>
-          fail(
-            "Could not load the reading copy. Open its source or attach a PDF.",
-          ),
-        );
-  }, [p.file, p.pdf]);
+    if (!key) return;
+    let active = true;
+    ready(false);
+    fail("");
+    load(p)
+      .then((d) => {
+        if (active) setDoc(d);
+      })
+      .catch(() => {
+        if (active)
+          fail("Could not open this PDF. Try again or open a local copy.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [key, attempt]);
   useEffect(() => {
     if (!doc || !canvas.current) return;
     let active = true,
@@ -299,8 +409,7 @@ export function Reader({
         await render.promise;
         if (!active) return;
         ready(true);
-        scroll.current?.scrollTo(0, 0);
-        const tt = await words(doc, page);
+        const tt = await words(doc, page).catch(() => []);
         if (active) tokens(tt);
       })
       .catch(() => {
@@ -310,7 +419,7 @@ export function Reader({
       active = false;
       job?.cancel();
     };
-  }, [doc, page]);
+  }, [doc, page, attempt]);
   useEffect(() => {
     if (!loaded || !target) return;
     const c = clips.find((x) => x.id === target.id)?.clip;
@@ -487,25 +596,29 @@ export function Reader({
       onWheel={(e) => e.stopPropagation()}
       onDoubleClick={(e) => {
         e.stopPropagation();
-        engage();
+        const hit = e.target as Element;
+        if (hit.closest(".readhead") && !hit.closest("button,a")) toggle();
+        else engage();
       }}
       onPointerDownCapture={(e) => {
         if ((e.target as Element).closest(".readerBody,.readtools")) engage();
       }}
     >
       <div className="readhead">
-        <b title={p.title}>{p.title}</b>
-        <button
-          title={focus ? "Return to desk" : "Focus reading"}
-          onClick={toggle}
+        <b
+          title={
+            p.title +
+            (focus ? " · Double-click to return" : " · Double-click to focus")
+          }
         >
-          <PanelRightOpen />
-        </button>
+          {p.title}
+        </b>
+        <FocusButton active={focus} onClick={toggle} />
         <button title="Close reading" onClick={close}>
           <X />
         </button>
       </div>
-      {(p.file || p.pdf) && !error && (
+      {key && !error && (
         <div className="readtools" onPointerDown={(e) => e.stopPropagation()}>
           <button
             title="Previous page"
@@ -726,21 +839,45 @@ export function Reader({
         )}
         <div
           className="pdfscroll"
+          data-zoom={zoom}
           ref={scroll}
           onScroll={() => pick(undefined)}
         >
-          {error || (!p.file && !p.pdf) ? (
+          {hosted && navigator.pdfViewerEnabled ? (
+            <iframe
+              className="hostedPDF"
+              title={p.title + " PDF"}
+              referrerPolicy="no-referrer"
+              src={hosted + "#toolbar=0&view=FitH"}
+            />
+          ) : error || !key ? (
             <div className="noPDF">
               <h3>{p.title}</h3>
               {p.by.length > 0 && <p>{p.by.join(", ")}</p>}
               <small>{[p.year, p.field].filter(Boolean).join(" · ")}</small>
               {error && <p role="alert">{error}</p>}
-              {note ? (
-                <p className="readingSummary">{note.text}</p>
-              ) : (
-                (p.note || p.topic) && <p>{p.note || p.topic}</p>
+              {(p.note || p.topic) && <p>{p.note || p.topic}</p>}
+              {!error && (
+                <p>
+                  {hosted
+                    ? "Your browser’s PDF viewer is off."
+                    : "No PDF linked to this record."}
+                </p>
               )}
               <div className="readingActions">
+                {error && (
+                  <button
+                    onClick={() => {
+                      fail("");
+                      retry((n) => n + 1);
+                    }}
+                  >
+                    Retry
+                  </button>
+                )}
+                <button className="solid" onClick={openLocal}>
+                  Open local PDF
+                </button>
                 <SourceLink paper={p} />
                 {p.url && p.preprint && (
                   <a href={p.url} target="_blank" rel="noopener noreferrer">
@@ -760,6 +897,11 @@ export function Reader({
               className={"pdfpage " + mode}
               onPointerDown={begin}
             >
+              {!loaded && (
+                <div className="pdfStatus" role="status">
+                  Loading PDF…
+                </div>
+              )}
               <canvas ref={canvas} aria-label="PDF page" data-ready={loaded} />
               {mode === "passage" && doc && loaded && (
                 <TextOverlay
@@ -834,9 +976,8 @@ export function Reader({
         </div>
       </div>
       <div className="readfoot" onPointerDown={(e) => e.stopPropagation()}>
-        <span>
-          {p.version || (p.file || p.pdf ? "Local copy" : "Catalog record")}
-        </span>
+        <span>{readingVersion(p)}</span>
+        {hosted && <SourceLink paper={p} />}
         {p.preprint && (
           <a
             title="Reading copy"

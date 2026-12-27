@@ -1,4 +1,5 @@
 import type { Item, Point } from "./store";
+import { arxivId } from "./reading";
 export type Paper = {
   id: string;
   title: string;
@@ -203,7 +204,25 @@ export function findLink(raw: string, all: Papers): Paper | undefined {
       (x) => x && norm(x) === value,
     ),
   );
-  if (hit) return hit;
+  const requested = arxivId(url.href);
+  if (
+    hit &&
+    (!requested ||
+      !requested.includes("v") ||
+      arxivId(hit.preprint || hit.url) === requested)
+  )
+    return hit;
+  if (requested) {
+    return {
+      id: "arxiv-" + requested,
+      collection: "personal",
+      title: "arXiv " + requested,
+      by: [],
+      field: "arXiv",
+      url: "https://arxiv.org/abs/" + requested,
+      version: "arXiv " + requested,
+    };
+  }
   return {
     id: "link-" + value,
     collection: "personal",

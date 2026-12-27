@@ -1,0 +1,145 @@
+.readingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 17px;
+  margin: 5px 0 11px;
+}
+.guide .readingActions button {
+  margin: 0;
+}
+.readingActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.readingActions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide small {
+  font-size: 13px;
+  color: var(--grey);
+}
+.noPDF {
+  overflow-wrap: anywhere;
+}
+
+/* Match the page aspect ratio, including US Letter and A4. */
+.magazine .plate {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.magazine .plate button {
+  width: 94%;
+}
+.magazine .plate img.paper-thumb {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.paper-thumb.catalogThumb,
+.shelfPaper .paper-thumb.catalogThumb {
+  display: grid;
+  place-items: center;
+  font: 12px var(--serif);
+  color: #333;
+  border-left: 2px solid #ddd;
+}
+.recordSheet {
+  display: grid;
+  align-content: center;
+  gap: 1em;
+  font: 15px/1.5 var(--serif);
+  text-align: left;
+  color: #111;
+  padding: 8%;
+  max-height: 100%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.recordSheet strong {
+  font-size: 24px;
+  line-height: 1.12;
+}
+.pdfStatus {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  color: #555;
+  font:
+    14px/1.4 Arial,
+    sans-serif;
+}
+.pdfscroll:has(.hostedPDF) {
+  padding: 0;
+}
+.hostedPDF {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.readfoot .readSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.homeTop .openLocalPDF {
+  font-size: 13px;
+  padding: 8px;
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .homeTop .openLocalPDF {
+    font-size: 0;
+    gap: 0;
+  }
+}
+.reader .readhead {
+  user-select: none;
+}
+.reader .readhead b {
+  cursor: zoom-in;
+}
+.reader.focused .readhead b {
+  cursor: zoom-out;
+}
+.reader .readhead .focusReading,
+.paperCard .focusReading,
+.guide .focusReading {
+  flex: none;
+  gap: 5px;
+  padding: 5px 9px;
+  color: #111;
+  background: var(--yellow);
+  border-radius: 5px;
+  font:
+    600 13px/1.25 Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+.guide .focusReading {
+  padding-block: 8px;
+}
+.guide .focusReading svg {
+  width: 17px;
+}
+.paperCard .focusReading {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+button.focusReading:hover {
+  box-shadow: inset 0 0 0 1px #111;
+}
+.reader .readhead button.focusReading:focus-visible {
+  outline: 2px solid var(--ink);
+}

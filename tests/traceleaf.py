@@ -116,7 +116,7 @@ def test(out):
                     "buffer": pdf,
                 }
             )
-            el(".paperCard").get_by_text("Open PDF").click()
+            el('.reader canvas[data-ready="true"]').wait_for()
             select(QUOTE)
             el(".passageTools").get_by_text("Copy", exact=True).click()
             assert p.evaluate("navigator.clipboard.readText()") == QUOTE

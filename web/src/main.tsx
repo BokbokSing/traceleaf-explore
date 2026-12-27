@@ -67,7 +67,7 @@ import {
   FilePlus2,
   BookOpen,
 } from "lucide-react";
-import { Asset, Reader } from "./reader";
+import { Asset, Reader, type ReadingPosition } from "./reader";
 import { Card, Stack, Details, Magazine, carried } from "./publications";
 import { Shelf, type Groups } from "./shelf";
 import { exportPng } from "./export";
@@ -137,7 +137,8 @@ import {
 } from "./stationery";
 import "./desk.css";
 import "./interaction.css";
-import "./readingNotes.css";
+import "./reading.css";
+import { hasPDF } from "./reading";
 import { Camera as CameraIcon } from "lucide-react";
 import { Pen, PenButtons, Stroke, type PenActions } from "./Pen";
 import {
@@ -1020,6 +1021,9 @@ function Canvas() {
     setTarget(id ? { id } : undefined);
   }
   const lastShelf = useRef(left);
+  const positions = useRef(
+    new Map<string, { current: ReadingPosition | undefined }>(),
+  );
   const [dismiss, hide] = useState("");
   const [relation, relate] = useState(false);
   const [picked, pick] = useState<string[]>([]);
@@ -1037,6 +1041,14 @@ function Canvas() {
     context: string[];
   }>();
   const upload = useRef<HTMLInputElement>(null);
+  function pickFiles(onlyPDF = false) {
+    if (!upload.current) return;
+    upload.current.accept =
+      onlyPDF || replaySite
+        ? ".pdf,application/pdf"
+        : ".csv,.tsv,.json,.jsonl,.pdf,.txt,image/jpeg,image/png,image/gif,image/webp";
+    upload.current.click();
+  }
   const space = useRef(false);
   const undo = useRef<Item[][]>([]),
     redo = useRef<Item[][]>([]);
@@ -1153,6 +1165,7 @@ function Canvas() {
         }
       : { ...paperItem(papers[known[0]], pos, origin), ...size, spread };
     place(item, !at);
+    return item;
   }
   function openPaper(id: string, n?: number, prefer?: Item) {
     if (papers[id]) record("Paper", papers[id].title);
@@ -1161,8 +1174,7 @@ function Canvas() {
     const item =
       prefer || items.find((i) => i.work === id && i.type === "paper");
     if (!item) {
-      take([id], active?.id, undefined, undefined, true);
-      return;
+      return take([id], active?.id, undefined, undefined, true);
     }
     const next = item.spread ? item : { ...item, spread: true, w: 588, h: 666 };
     if (!item.spread) {
@@ -1172,6 +1184,21 @@ function Canvas() {
     choose(item.id);
     insideObject(item.id);
     centre([next]);
+    return next;
+  }
+  function focusPaper(id: string, card?: Item) {
+    const item = openPaper(id, undefined, card);
+    if (!item) return;
+    if (!focusId) lastShelf.current = left;
+    focusOn(item.id);
+    sidebar(false);
+    panel(false);
+    openTray("");
+    insideObject("");
+    const others = items.filter(
+      (t) => !t.markOnly && t.type !== "connector" && t.id !== item.id,
+    );
+    if (others.length) centre(others, false, innerWidth * split, false);
   }
   function locate(i: Item) {
     const source = items.find((x) => x.id === i.origin?.from);
@@ -1190,7 +1217,10 @@ function Canvas() {
     else tell("Source is no longer on this canvas.");
   }
   function exitFocus() {
-    if (focusId) sidebar(lastShelf.current);
+    if (focusId) {
+      sidebar(lastShelf.current);
+      if (fixed) centre([fixed], lastShelf.current, 0);
+    }
     focusOn("");
   }
   async function halt(id: string) {
@@ -1226,8 +1256,15 @@ function Canvas() {
   function renderReader(i: Item, isFocus: boolean) {
     const p = papers[i.work!];
     if (!p) return null;
+    let position = positions.current.get(i.id);
+    if (!position) {
+      position = { current: undefined };
+      positions.current.set(i.id, position);
+    }
     return (
       <Reader
+        position={position}
+        openLocal={() => pickFiles(true)}
         playback={playback}
         confirmShare={shareReview.confirm}
         refreshUsage={refresh}
@@ -1255,20 +1292,7 @@ function Canvas() {
             0,
           );
         }}
-        toggle={() => {
-          focusOn(isFocus ? "" : i.id);
-          if (!isFocus) {
-            lastShelf.current = left;
-            sidebar(false);
-            panel(false);
-            openTray("");
-            const other = visible.filter((t) => t.id !== i.id);
-            if (other.length) centre(other, false, innerWidth * split);
-          } else {
-            sidebar(lastShelf.current);
-            centre([i], lastShelf.current, 0);
-          }
-        }}
+        toggle={() => (isFocus ? exitFocus() : focusPaper(p.id, i))}
         clips={items.filter((t) => t.clip?.work === p.id)}
         jump={(t) => {
           choose(t.id);
@@ -1322,8 +1346,15 @@ function Canvas() {
     );
   }
   async function bring(files: File[], raw: string, at?: Point) {
-    if (replaySite && files.length)
-      return tell("File imports require a private invitation.");
+    const isPDF = (f: File) =>
+      f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+    if (
+      replaySite &&
+      files.some((f) => !isPDF(f) || /\.(csv|tsv|json|jsonl)$/i.test(f.name))
+    )
+      return tell(
+        "The replay opens local PDFs only. Other imports require a private invitation.",
+      );
     try {
       const tables = files.filter((f) =>
         /\.(csv|tsv|json|jsonl)$/i.test(f.name),
@@ -1349,7 +1380,11 @@ function Canvas() {
           (active
             ? adjacent(active, items, { w: 278, h: 168 })
             : spot(278, 168));
-        place(paperItem(p, pos), !at);
+        const item = paperItem(p, pos);
+        place(
+          hasPDF(p) ? { ...item, spread: true, w: 588, h: 666 } : item,
+          !at,
+        );
         return;
       }
       const batch: Item[] = [];
@@ -1360,7 +1395,11 @@ function Canvas() {
         }
         const pt = at || spot(280, 170),
           where = { x: pt.x + batch.length * 332, y: pt.y };
-        if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) {
+        if (isPDF(f)) {
+          if (!(await f.slice(0, 1024).text()).includes("%PDF-")) {
+            tell("Choose a valid PDF file.");
+            continue;
+          }
           const file = await saveAsset(f);
           record("File", f.name);
           const p: Paper = {
@@ -1373,7 +1412,12 @@ function Canvas() {
             by: [],
           };
           updatePersonal((prev) => ({ ...prev, [p.id]: p }));
-          batch.push(paperItem(p, where));
+          const item = paperItem(p, where);
+          batch.push(
+            files.length === 1
+              ? { ...item, spread: true, w: 588, h: 666 }
+              : item,
+          );
         } else if (/^image\/(png|webp|jpeg|gif)$/.test(f.type)) {
           const img = await createImageBitmap(f),
             w = 310,
@@ -1401,6 +1445,11 @@ function Canvas() {
         } else tell("Import a PDF, plain text, PNG, GIF, JPEG or WebP file.");
       }
       if (batch.length) {
+        if (batch.some((item) => item.type === "paper")) {
+          welcome(false);
+          if (location.search.includes("home"))
+            window.history.replaceState(null, "", "?desk");
+        }
         remember();
         setItems((old) => [...old, ...batch]);
         choose(batch[0].id);
@@ -1505,7 +1554,14 @@ function Canvas() {
         styling("");
       }
       if (e.key === "Escape") {
-        if (editing || interact || crop || help || shapes || inChart) {
+        if (
+          editing ||
+          (interact && interact !== focusId) ||
+          crop ||
+          help ||
+          shapes ||
+          inChart
+        ) {
           insideObject("");
           cropping("");
           helpMenu(false);
@@ -2823,8 +2879,9 @@ function Canvas() {
             <h2>Working on the canvas</h2>
             <p>
               Drag on the desk to select. Shift-click to extend the selection.
-              Hold Space to pan. Scroll to zoom. Double-click a paper to read,
-              an image to crop, or a chart to inspect it.
+              Hold Space to pan. Scroll to zoom. Double-click a paper card or
+              its title bar to focus. Press Esc to return. Double-click an image
+              to crop or a chart to inspect it.
             </p>
             <p>
               Use T for text, N for a note, S for a shape, P for pencil and M
@@ -3258,8 +3315,9 @@ function Canvas() {
                       remember();
                       edit(i.id);
                     } else if (i.type === "paper" && i.work) {
-                      insideObject(i.id);
-                      openPaper(i.work, undefined, i);
+                      if (papers[i.work] && hasPDF(papers[i.work]))
+                        focusPaper(i.work, i);
+                      else openPaper(i.work, undefined, i);
                     } else if (r) enter(i.id);
                   }}
                   onContextMenu={(e) => menu(e, i)}
@@ -3286,6 +3344,7 @@ function Canvas() {
                       const issue = all.find((z) => z.id === i.source);
                       return issue ? (
                         <Magazine
+                          focusPaper={(p) => focusPaper(p.id)}
                           issue={issue}
                           selected={i.id === selected}
                           folded={i.closed}
@@ -3341,6 +3400,7 @@ function Canvas() {
                     ) : (
                       papers[i.work] && (
                         <Card
+                          focus={() => focusPaper(i.work!, i)}
                           paper={papers[i.work]}
                           page={pages[i.work] || 1}
                           open={() => openPaper(i.work!, undefined, i)}
@@ -3885,7 +3945,17 @@ function Canvas() {
               groups={groups}
               change={(k) => saveGroup(k)}
               show={showIssue}
-              take={take}
+              take={(ids) =>
+                take(
+                  ids,
+                  undefined,
+                  undefined,
+                  undefined,
+                  ids.length === 1 &&
+                    !!papers[ids[0]] &&
+                    hasPDF(papers[ids[0]]),
+                )
+              }
               save={collect}
               create={(i) => {
                 curate((old) => [i, ...old]);
@@ -4465,11 +4535,12 @@ function Canvas() {
           >
             <Sticker />
           </Icon>
-          {!replaySite && (
-            <Icon title="Import files" click={() => upload.current?.click()}>
-              <FilePlus2 />
-            </Icon>
-          )}
+          <Icon
+            title={replaySite ? "Open local PDF" : "Import files"}
+            click={() => pickFiles()}
+          >
+            <FilePlus2 />
+          </Icon>
           <Icon
             title={active ? "Export selection as PNG" : "Export canvas as PNG"}
             click={exportSelection}
@@ -4693,6 +4764,7 @@ function Canvas() {
           refreshUsage={refresh}
           papers={papers}
           action={(k, q) => {
+            if (k === "pdf") return pickFiles(true);
             welcome(false);
             choose();
             if (k === "ask") {
@@ -4711,7 +4783,7 @@ function Canvas() {
               } else setTimeout(() => question.current?.focus(), 100);
             } else {
               if (q?.trim()) write(q);
-              upload.current?.click();
+              pickFiles();
             }
           }}
           example={(r) => {
@@ -4961,7 +5033,11 @@ function Canvas() {
         type="file"
         hidden
         multiple
-        accept=".csv,.tsv,.json,.jsonl,.pdf,.txt,image/jpeg,image/png,image/gif,image/webp"
+        accept={
+          replaySite
+            ? ".pdf,application/pdf"
+            : ".csv,.tsv,.json,.jsonl,.pdf,.txt,image/jpeg,image/png,image/gif,image/webp"
+        }
         ref={upload}
         onChange={(e) => {
           bring(Array.from(e.target.files || []), "");
