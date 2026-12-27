@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { bendPage } from "./leaf";
 import { Thumb } from "./reader";
+import { readingNote, SourceLink } from "./readingNotes";
 import {
   caption,
   changeProject,
@@ -191,12 +192,14 @@ export function Magazine({
           <>
             <div className="plate">
               <button
-                title="Read on canvas"
+                title={
+                  p.pdf || p.file ? "Read on canvas" : "Open record on canvas"
+                }
                 onClick={() => take([p.id])}
                 draggable
                 onDragStart={dragPapers([p.id])}
               >
-                <Thumb paper={p} />
+                <Thumb paper={p} spread />
               </button>
             </div>
             <div className="contents guide">
@@ -209,11 +212,14 @@ export function Magazine({
                 {guides[p.id] ||
                   "Which assumptions or methods in this paper might carry over to your question?"}
               </p>
-              <button className="solid" onClick={() => take([p.id])}>
-                <BookOpen />
-                {p.pdf || p.file ? "Open paper" : "Open record"}
-              </button>
-              <small>{p.version || "Metadata only"}</small>
+              <div className="readingActions">
+                <button className="solid" onClick={() => take([p.id])}>
+                  <BookOpen />
+                  {p.pdf || p.file ? "Open paper" : "Open record"}
+                </button>
+                <SourceLink paper={p} />
+              </div>
+              {p.version && <small>{p.version}</small>}
             </div>
           </>
         )}
@@ -389,7 +395,7 @@ export function Details({
         <h3>{p.title}</h3>
         <p>{p.by.join(", ")}</p>
         <small>{[p.year, p.field].filter(Boolean).join(" · ")}</small>
-        <p>{p.topic}</p>
+        <p>{readingNote(p)?.text || p.topic}</p>
         <button className="solid" onClick={open}>
           <BookOpen />
           {p.pdf || p.file ? "Read paper" : "View record"}

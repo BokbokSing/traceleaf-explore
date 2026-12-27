@@ -137,6 +137,7 @@ import {
 } from "./stationery";
 import "./desk.css";
 import "./interaction.css";
+import "./readingNotes.css";
 import { Camera as CameraIcon } from "lucide-react";
 import { Pen, PenButtons, Stroke, type PenActions } from "./Pen";
 import {

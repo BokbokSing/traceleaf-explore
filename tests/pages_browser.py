@@ -15,6 +15,52 @@ sys.path.insert(0, str(ROOT))
 from render import chromium_path
 
 
+def check_reading(p, papers, screenshots=None):
+    """Both issues must work without cached manuscripts or third-party requests."""
+    records = {r["title"]: r for r in papers if r.get("preprint")}
+    seen = set()
+    for index, count in enumerate((4, 5)):
+        p.locator(".edition").nth(index).click()
+        issue = p.locator(".issue.chosen")
+        for _ in range(count):
+            issue.get_by_title("Next leaf", exact=True).click()
+            spread = issue.locator(".leaves")
+            note = spread.locator(".notePage")
+            expect(note.locator(".noteArt")).to_be_visible()
+            assert len(note.locator(".noteText").inner_text()) > 50
+            assert spread.evaluate(
+                """el => ['.notePage','.guide'].every(selector => {
+                  const n = el.querySelector(selector);
+                  return n.scrollHeight <= n.clientHeight && n.scrollWidth <= n.clientWidth;
+                })"""
+            )
+            record = records[spread.locator("h2").inner_text()]
+            url = record["preprint"].replace("/abs/", "/pdf/")
+            link = spread.get_by_role("link", name="Read preprint")
+            expect(link).to_have_attribute("href", url)
+            expect(link).to_have_attribute("target", "_blank")
+            seen.add(url)
+            if record["id"] == "A2108.06451" and screenshots:
+                spread.screenshot(path=screenshots / "reading.png")
+    assert len(seen) == len(records) == 9
+    issue.get_by_title("Previous leaf", exact=True).click()
+    issue.get_by_title("Previous leaf", exact=True).click()
+    issue.get_by_role("button", name="Open record").click()
+    record = p.locator(".noPDF")
+    expect(record).to_contain_text("Chorong Park")
+    expect(record.locator(".readingSummary")).to_contain_text("Fifteen")
+    expect(record.locator(".readSource")).to_have_attribute(
+        "href", "https://arxiv.org/pdf/2108.06451v1"
+    )
+    expect(p.locator(".readtools")).to_have_count(0)
+    p.get_by_title("Back to shelf", exact=True).click()
+    p.locator(".tabs").get_by_text("Papers", exact=True).click()
+    expect(p.locator(".shelfPaper .noteThumb")).to_have_count(len(papers))
+    print(
+        "PASS two issues, nine illustrated reading notes, full author record and shelf"
+    )
+
+
 def check(base, screenshots):
     assert urlsplit(base).hostname == "127.0.0.1" and base.endswith("/")
     failures, requests = [], []
@@ -142,6 +188,8 @@ def check(base, screenshots):
             p.get_by_title("Create canvas", exact=True).click()
             p.wait_for_url(base + "?desk")
             expect(p.locator(".projectSwitch")).to_contain_text("Methods")
+            p.emulate_media(reduced_motion="reduce")
+            check_reading(p, papers, screenshots)
             p.wait_for_load_state("networkidle")
             assert not failures, failures[:4]
             print(

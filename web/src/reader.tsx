@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ConfirmShare } from "./trial";
 import {
-  BookOpen,
   ChevronLeft,
   ChevronRight,
   Crop,
@@ -14,16 +13,11 @@ import {
   TextQuote,
   X,
 } from "lucide-react";
-import {
-  caption,
-  getAsset,
-  saveAsset,
-  type Paper,
-  type Clip,
-} from "./research";
+import { getAsset, saveAsset, type Paper, type Clip } from "./research";
 import { TextOverlay, marks, enclose, type Passage } from "./passage";
 import { record as recordInterest } from "./memory";
 import { api, type Item } from "./store";
+import { EditorialCover, readingNote, SourceLink } from "./readingNotes";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 
 const cache = new Map<string, Promise<PDFDocumentProxy>>();
@@ -117,7 +111,17 @@ async function words(doc: PDFDocumentProxy, n: number) {
   return list;
 }
 const previews = new Map<string, string>();
-export function Thumb({ paper: p }: { paper: Paper }) {
+export function Thumb({
+  paper: p,
+  spread = false,
+}: {
+  paper: Paper;
+  spread?: boolean;
+}) {
+  if (!p.file && !p.pdf) return <EditorialCover paper={p} spread={spread} />;
+  return <PagePreview key={p.file || p.pdf} paper={p} spread={spread} />;
+}
+function PagePreview({ paper: p, spread }: { paper: Paper; spread: boolean }) {
   const k = p.file || p.pdf || "";
   const [url, set] = useState(previews.get(k));
   useEffect(() => {
@@ -149,10 +153,7 @@ export function Thumb({ paper: p }: { paper: Paper }) {
   return url ? (
     <img className="paper-thumb" src={url} alt="PDF first page" />
   ) : (
-    <div className="paper-thumb paper-type">
-      <BookOpen size={22} />
-      <span>{p.year || "Link"}</span>
-    </div>
+    <EditorialCover paper={p} spread={spread} />
   );
 }
 type ReaderProps = {
@@ -207,6 +208,7 @@ export function Reader({
 }: ReaderProps) {
   const [doc, setDoc] = useState<PDFDocumentProxy>();
   const [error, fail] = useState("");
+  const note = readingNote(p);
   const [wordsHere, tokens] = useState<Token[]>([]);
   const [loaded, ready] = useState(false);
   const [drag, setDrag] = useState<Box>();
@@ -503,57 +505,59 @@ export function Reader({
           <X />
         </button>
       </div>
-      <div className="readtools" onPointerDown={(e) => e.stopPropagation()}>
-        <button
-          title="Previous page"
-          disabled={page <= 1}
-          onClick={() => turn(page - 1)}
-        >
-          <ChevronLeft />
-        </button>
-        <span>
-          {page} / {doc?.numPages || "…"}
-        </span>
-        <button
-          title="Next page"
-          disabled={!doc || page >= doc.numPages}
-          onClick={() => turn(page + 1)}
-        >
-          <ChevronRight />
-        </button>
-        <div className="spacer" />
-        {(
-          [
-            ["clip", Crop, "Clip figure"],
-            ["highlight", Highlighter, "Highlight text"],
-            ["passage", TextQuote, "Select text"],
-            ["search", Search, "Find in PDF"],
-            ["ask", Send, "Ask this page"],
-          ] as const
-        )
-          .filter(([m]) => !playback || m !== "ask")
-          .map(([m, I, t]) => (
-            <button
-              key={m}
-              title={t}
-              className={m === mode ? "active" : ""}
-              onClick={() => {
-                reset();
-                change(m);
-                write("");
-                reply(undefined);
-              }}
-            >
-              <I />
-            </button>
-          ))}
-        <button
-          title="Zoom page"
-          onClick={() => scale(zoom >= 2 ? 1 : zoom + 0.5)}
-        >
-          {Math.round(zoom * 100)}%
-        </button>
-      </div>
+      {(p.file || p.pdf) && !error && (
+        <div className="readtools" onPointerDown={(e) => e.stopPropagation()}>
+          <button
+            title="Previous page"
+            disabled={page <= 1}
+            onClick={() => turn(page - 1)}
+          >
+            <ChevronLeft />
+          </button>
+          <span>
+            {page} / {doc?.numPages || "…"}
+          </span>
+          <button
+            title="Next page"
+            disabled={!doc || page >= doc.numPages}
+            onClick={() => turn(page + 1)}
+          >
+            <ChevronRight />
+          </button>
+          <div className="spacer" />
+          {(
+            [
+              ["clip", Crop, "Clip figure"],
+              ["highlight", Highlighter, "Highlight text"],
+              ["passage", TextQuote, "Select text"],
+              ["search", Search, "Find in PDF"],
+              ["ask", Send, "Ask this page"],
+            ] as const
+          )
+            .filter(([m]) => !playback || m !== "ask")
+            .map(([m, I, t]) => (
+              <button
+                key={m}
+                title={t}
+                className={m === mode ? "active" : ""}
+                onClick={() => {
+                  reset();
+                  change(m);
+                  write("");
+                  reply(undefined);
+                }}
+              >
+                <I />
+              </button>
+            ))}
+          <button
+            title="Zoom page"
+            onClick={() => scale(zoom >= 2 ? 1 : zoom + 0.5)}
+          >
+            {Math.round(zoom * 100)}%
+          </button>
+        </div>
+      )}
       <div
         className="readerBody"
         onPointerDown={(e) => e.stopPropagation()}
@@ -725,21 +729,30 @@ export function Reader({
           ref={scroll}
           onScroll={() => pick(undefined)}
         >
-          {error ? (
-            <p>{error}</p>
-          ) : !p.file && !p.pdf ? (
+          {error || (!p.file && !p.pdf) ? (
             <div className="noPDF">
               <h3>{p.title}</h3>
-              <p>{caption(p)}</p>
-              <p>Metadata only. No local reading copy.</p>
-              {p.url && (
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  Open source ↗
-                </a>
+              {p.by.length > 0 && <p>{p.by.join(", ")}</p>}
+              <small>{[p.year, p.field].filter(Boolean).join(" · ")}</small>
+              {error && <p role="alert">{error}</p>}
+              {note ? (
+                <p className="readingSummary">{note.text}</p>
+              ) : (
+                (p.note || p.topic) && <p>{p.note || p.topic}</p>
               )}
+              <div className="readingActions">
+                <SourceLink paper={p} />
+                {p.url && p.preprint && (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.url === p.preprint
+                      ? "arXiv record"
+                      : "Published article"}{" "}
+                    <ExternalLink size={13} />
+                  </a>
+                )}
+              </div>
             </div>
-          ) : null}
-          {p.file || p.pdf ? (
+          ) : (
             <div
               style={{
                 width: zoom * 100 + "%",
@@ -817,11 +830,13 @@ export function Reader({
               </div>
               {drag && <div className="cropping" style={boxStyle(drag)} />}
             </div>
-          ) : null}
+          )}
         </div>
       </div>
       <div className="readfoot" onPointerDown={(e) => e.stopPropagation()}>
-        <span>{p.version || "Local copy"}</span>
+        <span>
+          {p.version || (p.file || p.pdf ? "Local copy" : "Catalog record")}
+        </span>
         {p.preprint && (
           <a
             title="Reading copy"
